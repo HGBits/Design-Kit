@@ -151,6 +151,8 @@ def main():
     index_path = ROOT / "index.html"
     index_html = index_path.read_text(encoding="utf-8")
     (OUT / "index.html").write_text(index_html, encoding="utf-8")
+    components_path = ROOT / "componentes.html"
+    (OUT / "componentes.html").write_text(components_path.read_text(encoding="utf-8"), encoding="utf-8")
     styles = re.search(r"<style>(.*?)</style>", index_html, re.DOTALL).group(1)
     pages_dir = ROOT / "pages"
     for markdown_file in sorted(pages_dir.glob("*.md")):
