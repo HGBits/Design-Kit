@@ -108,7 +108,7 @@ async function run(){
    var error=console.error.bind(console),warn=console.warn.bind(console);
    console.error=function(){send("error",Array.from(arguments).map(function(x){return x&&x.stack||String(x)}).join(" "));error.apply(console,arguments)};
    console.warn=function(){send("warn",Array.from(arguments).map(String).join(" "));warn.apply(console,arguments)};
-  })();<\\/script>`;
+  })();<\/script>`;
   const headEnd=page.toLowerCase().indexOf("</head>");
   if(headEnd<0)throw Error("Não foi possível inserir o coletor de erros no documento.");
   page=page.slice(0,headEnd)+hook+page.slice(headEnd);
