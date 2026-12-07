@@ -29,7 +29,7 @@ main{width:min(1280px,100%);margin:auto;padding:34px 30px 50px}h1{font-size:clam
 "use strict";
 const $=id=>document.getElementById(id);
 const checks=[],logs=[];
-let frameReady=false,runId=0;
+let frameReady=false,runId=0,sourceMarkup=null;
 function log(type,message){logs.push({type,message:String(message),time:new Date().toLocaleTimeString()});renderLog()}
 function renderLog(){$("log").innerHTML=logs.length?logs.map(x=>'<div class="'+x.type+'">['+x.time+'] '+escapeHtml(x.message)+'</div>').join(""):"Nenhum erro capturado.";$("errors").textContent=logs.filter(x=>x.type==="error").length}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -51,11 +51,16 @@ function inspect(){
  check("CSS importado",!!(source&&source.css&&source.css.trim()),source&&source.css?"CSS: "+source.css.length+" caracteres.":"Nenhum CSS salvo.",source&&source.css?"normal":"warn");
  check("Página de componentes",doc.readyState==="complete","Estado do documento: "+doc.readyState+".");
  const status=doc.getElementById("status");
- check("Inicialização da página",!!status,status?status.textContent.trim():"Elemento #status não encontrado.");
+ const staticStatus=sourceMarkup&&sourceMarkup.getElementById("status");
+ check("Elemento de status no HTML",!!staticStatus,staticStatus?"#status está presente no HTML original.":"O HTML original não contém #status.");
+ check("Inicialização da página",!!status,status?status.textContent.trim():(staticStatus?"#status existe no HTML, mas desapareceu do DOM executado.":"Elemento #status ausente no HTML e no DOM."));
+ if(!status){const ids=[...doc.querySelectorAll("[id]")].map(el=>el.id).slice(0,40);log("warn","Documento executado: "+(doc.title||"(sem título)")+"; URL: "+(doc.URL||"(indisponível)")+"; IDs encontrados: "+(ids.join(", ")||"(nenhum)")+".") }
  const capture=typeof win.html2canvas==="function";
  check("Biblioteca html2canvas",capture,capture?"Biblioteca de captura carregada.":"html2canvas não foi carregada. Verifique a conexão com o CDN.");
  const sourceFrame=doc.getElementById("sourceFrame");
- check("Iframe de pré-visualização",!!sourceFrame,sourceFrame?"Elemento #sourceFrame encontrado.":"Elemento #sourceFrame não existe.");
+ const staticSourceFrame=sourceMarkup&&sourceMarkup.getElementById("sourceFrame");
+ check("Iframe no HTML original",!!staticSourceFrame,staticSourceFrame?"#sourceFrame está presente no HTML original.":"O HTML original não contém #sourceFrame.");
+ check("Iframe de pré-visualização",!!sourceFrame,sourceFrame?"Elemento #sourceFrame encontrado no DOM executado.":(staticSourceFrame?"#sourceFrame existe no HTML, mas não foi encontrado no DOM executado.":"Elemento #sourceFrame ausente no HTML e no DOM."));
  if(sourceFrame){
   try{
    const preview=sourceFrame.contentDocument;
@@ -94,6 +99,8 @@ async function run(){
   const response=await fetch("componentes.html?diagnostic="+id,{cache:"no-store"});
   if(!response.ok)throw Error("HTTP "+response.status+" ao carregar componentes.html");
   let page=await response.text();
+  sourceMarkup=new DOMParser().parseFromString(page,"text/html");
+  check("Estrutura original da página",!!sourceMarkup.body,"HTML analisado antes da execução; título: "+(sourceMarkup.title||"(sem título)")+".");
   const hook=`<script>(function(){
    function send(type,message){try{parent.postMessage({__designKitDebug:true,type:type,message:String(message)},"*")}catch(e){}}
    addEventListener("error",function(e){send("error",(e.message||"Erro JavaScript")+(e.filename?" · "+e.filename:"")+(e.lineno?":"+e.lineno:""))});
