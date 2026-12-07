@@ -82,15 +82,30 @@ function attachCapture(){
   win.console.warn=(...args)=>{log("warn",args.map(String).join(" "));originalWarn(...args)};
  }catch(e){log("warn","Não foi possível interceptar o console: "+e.message)}
 }
-function run(){
+window.addEventListener("message",event=>{
+ if(event.source!==$("testFrame").contentWindow||!event.data||!event.data.__designKitDebug)return;
+ log(event.data.type||"error",event.data.message||"Erro sem mensagem");
+});
+async function run(){
  const id=++runId;checks.length=0;logs.length=0;renderLog();renderChecks();frameReady=false;
  $("frameState").textContent="Carregando página de componentes…";
- $("testFrame").onload=()=>{
-  if(id!==runId)return;
-  attachCapture();
-  setTimeout(()=>{if(id===runId)inspect()},900);
- };
- $("testFrame").src="componentes.html?diagnostic="+id;
+ $("testFrame").onload=()=>{if(id===runId)setTimeout(()=>{if(id===runId)inspect()},900)};
+ try{
+  const response=await fetch("componentes.html?diagnostic="+id,{cache:"no-store"});
+  if(!response.ok)throw Error("HTTP "+response.status+" ao carregar componentes.html");
+  let page=await response.text();
+  const hook=`<script>(function(){
+   function send(type,message){try{parent.postMessage({__designKitDebug:true,type:type,message:String(message)},"*")}catch(e){}}
+   addEventListener("error",function(e){send("error",(e.message||"Erro JavaScript")+(e.filename?" · "+e.filename:"")+(e.lineno?":"+e.lineno:""))});
+   addEventListener("unhandledrejection",function(e){send("error","Promise rejeitada: "+(e.reason&&e.reason.stack||e.reason||"sem detalhe"))});
+   var error=console.error.bind(console),warn=console.warn.bind(console);
+   console.error=function(){send("error",Array.from(arguments).map(function(x){return x&&x.stack||String(x)}).join(" "));error.apply(console,arguments)};
+   console.warn=function(){send("warn",Array.from(arguments).map(String).join(" "));warn.apply(console,arguments)};
+  })();<\\/script>`;
+  if(!/<\\/head>/i.test(page))throw Error("Não foi possível inserir o coletor de erros no documento.");
+  page=page.replace(/<\\/head>/i,hook+"</head>");
+  $("testFrame").srcdoc=page;
+ }catch(e){log("error",e.stack||e.message);$("frameState").textContent="Falha ao iniciar teste"}
 }
 function reportText(){
  const raw=localStorage.getItem("designKitSource")||sessionStorage.getItem("designKitSource");let source=null;
