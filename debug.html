@@ -102,8 +102,9 @@ async function run(){
    console.error=function(){send("error",Array.from(arguments).map(function(x){return x&&x.stack||String(x)}).join(" "));error.apply(console,arguments)};
    console.warn=function(){send("warn",Array.from(arguments).map(String).join(" "));warn.apply(console,arguments)};
   })();<\\/script>`;
-  if(!/<\\/head>/i.test(page))throw Error("Não foi possível inserir o coletor de erros no documento.");
-  page=page.replace(/<\\/head>/i,hook+"</head>");
+  const headEnd=page.toLowerCase().indexOf("</head>");
+  if(headEnd<0)throw Error("Não foi possível inserir o coletor de erros no documento.");
+  page=page.slice(0,headEnd)+hook+page.slice(headEnd);
   $("testFrame").srcdoc=page;
  }catch(e){log("error",e.stack||e.message);$("frameState").textContent="Falha ao iniciar teste"}
 }
