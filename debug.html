@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Depuração · HGBits Design Kit</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#10131b;--line:#343b49;--text:#f5f6fa;--muted:#a5a9b5;--yellow:#ffd600;--blue:#00a8ff;--red:#ff7777;--green:#75d99a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+.topbar{height:76px;border-bottom:1px solid #34302a;background:#08090c;display:flex;align-items:center}.top-inner{width:min(1440px,100%);margin:auto;padding:0 30px;display:flex;align-items:center;gap:32px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:850}.brand img{width:42px;height:42px;object-fit:contain}.brand span{display:block;color:var(--yellow);font-size:.72rem;letter-spacing:.16em}.nav{display:flex;gap:8px;height:76px}.nav a{display:flex;align-items:center;padding:0 14px;text-decoration:none;color:#b7bbc7;border-bottom:3px solid transparent}.nav a.active{color:var(--yellow);border-color:var(--yellow)}
+main{width:min(1280px,100%);margin:auto;padding:34px 30px 50px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.05;margin:8px 0}h1 span{color:var(--yellow)}.intro{color:var(--muted);margin:0 0 24px}.toolbar,.panel{border:1px solid var(--line);border-radius:13px;background:linear-gradient(120deg,#11141c,#090d16);padding:17px;margin:14px 0}.toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid #454b58;border-radius:8px;background:#171b24;color:#eee;padding:9px 14px;font-weight:650}button.primary{background:var(--yellow);border-color:var(--yellow);color:#171300}button:disabled{opacity:.45;cursor:not-allowed}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{border:1px solid var(--line);border-radius:9px;padding:13px;background:#090c12}.metric b{display:block;font:750 1.5rem ui-monospace,monospace;color:var(--yellow)}.metric small{color:var(--muted);text-transform:uppercase;font-size:.68rem;letter-spacing:.08em}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#090c12}.dot{width:10px;height:10px;flex:none;margin-top:6px;border-radius:50%;background:#777}.dot.ok{background:var(--green);box-shadow:0 0 9px #75d99a55}.dot.fail{background:var(--red);box-shadow:0 0 9px #ff777755}.dot.warn{background:var(--yellow)}.check strong{display:block;font-size:.84rem}.check small{display:block;color:var(--muted);font-size:.75rem;overflow-wrap:anywhere}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.section-head h2{font-size:1.05rem;margin:0}.log{min-height:120px;max-height:300px;overflow:auto;background:#07090e;border:1px solid #303744;border-radius:8px;padding:12px;font: .75rem/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#dce3ee}.log .error{color:#ff9292}.log .warn{color:#ffe17a}.log .info{color:#8fcfff}.hint{color:var(--muted);font-size:.76rem}.test-frame{width:100%;height:720px;border:1px solid var(--line);border-radius:9px;background:#fff}.hidden{display:none!important}
+@media(max-width:700px){.top-inner{padding:0 12px;gap:10px}.nav{margin-left:auto}.nav a{padding:0 7px;font-size:.75rem}.brand{font-size:.85rem}.brand img{width:36px;height:36px}main{padding:24px 12px 35px}.checks,.summary{grid-template-columns:1fr}.test-frame{height:600px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="top-inner"><a class="brand" href="index.html"><img src="assets/bytes-mascot.webp" alt=""><div>HGBits<span>DESIGN KIT</span></div></a><nav class="nav"><a href="index.html">⌂ Início</a><a href="componentes.html">▦ Componentes</a><a class="active" href="debug.html">⚙ Depuração</a></nav></div></header>
+<main>
+<h1>Depuração <span>do sistema.</span></h1>
+<p class="intro">Verifique a importação, a pré-visualização e a identificação de componentes. Os erros capturados durante o teste aparecem nesta página.</p>
+<section class="toolbar"><div><strong>Diagnóstico do Design Kit</strong><div class="hint">O teste abre a página de componentes em um quadro isolado, usando a importação salva neste navegador.</div></div><div class="actions"><button id="run" class="primary">Executar novamente</button><button id="copy">Copiar relatório</button><button id="clear">Limpar erros</button></div></section>
+<section class="panel"><div class="summary"><div class="metric"><b id="passed">0</b><small>Verificações aprovadas</small></div><div class="metric"><b id="failed">0</b><small>Falhas</small></div><div class="metric"><b id="errors">0</b><small>Erros capturados</small></div></div></section>
+<section class="panel"><div class="section-head"><h2>Verificações</h2><span class="hint" id="overall">Aguardando diagnóstico</span></div><div class="checks" id="checks" style="margin-top:12px"></div></section>
+<section class="panel"><div class="section-head"><h2>Console e exceções</h2><span class="hint">Erros ocorridos no teste atual</span></div><pre class="log" id="log">Nenhum erro capturado.</pre></section>
+<section class="panel"><div class="section-head"><h2>Execução da página de componentes</h2><span class="hint" id="frameState">Aguardando…</span></div><iframe id="testFrame" class="test-frame" title="Execução de teste da página de componentes"></iframe></section>
+</main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const checks=[],logs=[];
+let frameReady=false,runId=0;
+function log(type,message){logs.push({type,message:String(message),time:new Date().toLocaleTimeString()});renderLog()}
+function renderLog(){$("log").innerHTML=logs.length?logs.map(x=>'<div class="'+x.type+'">['+x.time+'] '+escapeHtml(x.message)+'</div>').join(""):"Nenhum erro capturado.";$("errors").textContent=logs.filter(x=>x.type==="error").length}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function check(name,ok,detail,kind){checks.push({name,ok,detail,kind:kind||"normal"});renderChecks()}
+function renderChecks(){
+ $("checks").innerHTML=checks.map(x=>'<div class="check"><span class="dot '+(x.ok?"ok":x.kind==="warn"?"warn":"fail")+'"></span><div><strong>'+escapeHtml(x.name)+'</strong><small>'+escapeHtml(x.detail)+'</small></div></div>').join("");
+ const pass=checks.filter(x=>x.ok).length,fail=checks.filter(x=>!x.ok&&x.kind!=="warn").length;
+ $("passed").textContent=pass;$("failed").textContent=fail;
+ $("overall").textContent=fail?fail+" problema(s) encontrado(s)":(checks.length?"Verificações concluídas":"Aguardando diagnóstico");
+}
+function inspect(){
+ const frame=$("testFrame");let win,doc;
+ try{win=frame.contentWindow;doc=frame.contentDocument}catch(e){log("error","Não foi possível acessar a página de componentes: "+e.message);return}
+ if(!win||!doc||!doc.body){check("Página de componentes",false,"O documento de teste não foi carregado.");return}
+ const raw=localStorage.getItem("designKitSource")||sessionStorage.getItem("designKitSource");
+ let source=null;try{source=raw?JSON.parse(raw):null}catch(e){log("error","A importação salva contém JSON inválido: "+e.message)}
+ check("Importação salva",!!source,source?"Dados encontrados no armazenamento local.":"Nenhum projeto designKitSource encontrado.");
+ check("HTML importado",!!(source&&source.html&&source.html.trim()),source&&source.html?"HTML: "+source.html.length+" caracteres.": "O projeto não contém HTML. CSS sozinho não monta a pré-visualização.");
+ check("CSS importado",!!(source&&source.css&&source.css.trim()),source&&source.css?"CSS: "+source.css.length+" caracteres.":"Nenhum CSS salvo.",source&&source.css?"normal":"warn");
+ check("Página de componentes",doc.readyState==="complete","Estado do documento: "+doc.readyState+".");
+ const status=doc.getElementById("status");
+ check("Inicialização da página",!!status,status?status.textContent.trim():"Elemento #status não encontrado.");
+ const capture=typeof win.html2canvas==="function";
+ check("Biblioteca html2canvas",capture,capture?"Biblioteca de captura carregada.":"html2canvas não foi carregada. Verifique a conexão com o CDN.");
+ const sourceFrame=doc.getElementById("sourceFrame");
+ check("Iframe de pré-visualização",!!sourceFrame,sourceFrame?"Elemento #sourceFrame encontrado.":"Elemento #sourceFrame não existe.");
+ if(sourceFrame){
+  try{
+   const preview=sourceFrame.contentDocument;
+   const loaded=!!(preview&&preview.body&&preview.readyState==="complete");
+   check("Documento da pré-visualização",loaded,loaded?"Documento interno carregado.":"O iframe ainda não terminou de carregar ou está vazio.");
+   const htmlCount=preview&&preview.querySelectorAll?preview.querySelectorAll("body *").length:0;
+   check("Estrutura HTML renderizada",htmlCount>0,"Elementos encontrados no preview: "+htmlCount+".");
+   const count=doc.querySelectorAll("#componentList .choice").length;
+   check("Detecção de componentes",count>0,"Candidatos identificados: "+count+".",count?"normal":"normal");
+   const visibleStatus=status?status.textContent.trim():"";
+   if(!count&&visibleStatus)log("warn","Estado informado pela página: "+visibleStatus);
+  }catch(e){check("Documento da pré-visualização",false,"Falha ao inspecionar o iframe: "+e.message);log("error",e.stack||e.message)}
+ }
+ $("frameState").textContent="Teste concluído";
+}
+function attachCapture(){
+ const win=$("testFrame").contentWindow;if(!win)return;
+ win.addEventListener("error",e=>log("error",(e.message||"Erro JavaScript")+(e.filename?" · "+e.filename:"")+(e.lineno?":"+e.lineno:"")));
+ win.addEventListener("unhandledrejection",e=>log("error","Promise rejeitada: "+(e.reason&&e.reason.stack||e.reason||"sem detalhe")));
+ try{
+  const original=win.console.error.bind(win.console);
+  win.console.error=(...args)=>{log("error",args.map(x=>x&&x.stack||String(x)).join(" "));original(...args)};
+  const originalWarn=win.console.warn.bind(win.console);
+  win.console.warn=(...args)=>{log("warn",args.map(String).join(" "));originalWarn(...args)};
+ }catch(e){log("warn","Não foi possível interceptar o console: "+e.message)}
+}
+function run(){
+ const id=++runId;checks.length=0;logs.length=0;renderLog();renderChecks();frameReady=false;
+ $("frameState").textContent="Carregando página de componentes…";
+ $("testFrame").onload=()=>{
+  if(id!==runId)return;
+  attachCapture();
+  setTimeout(()=>{if(id===runId)inspect()},900);
+ };
+ $("testFrame").src="componentes.html?diagnostic="+id;
+}
+function reportText(){
+ const raw=localStorage.getItem("designKitSource")||sessionStorage.getItem("designKitSource");let source=null;
+ try{source=raw?JSON.parse(raw):null}catch(e){}
+ return ["HGBits Design Kit · Relatório de depuração",new Date().toISOString(),"Importação: "+(source?"presente":"ausente"),"HTML: "+(source&&source.html?source.html.length+" caracteres":"ausente"),"CSS: "+(source&&source.css?source.css.length+" caracteres":"ausente"),"", "Verificações:",...checks.map(x=>(x.ok?"[OK] ":"[FALHA] ")+x.name+" - "+x.detail),"","Erros:",...(logs.length?logs.map(x=>"["+x.type.toUpperCase()+"] "+x.message):["Nenhum erro capturado."])].join("\n");
+}
+$("run").addEventListener("click",run);
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(reportText());$("copy").textContent="Relatório copiado";setTimeout(()=>$("copy").textContent="Copiar relatório",1400)}catch(e){log("error","Não foi possível copiar o relatório: "+e.message)}});
+$("clear").addEventListener("click",()=>{logs.length=0;renderLog()});
+run();
+})();
+</script>
+</body>
+</html>
