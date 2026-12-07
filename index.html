@@ -194,7 +194,7 @@ function render(){
 function saveProject(){
  if(!report)return;
  const project={version:1,css:currentSource.css,html:currentSource.html,name:report.source,baseUrl:currentSource.baseUrl,report,edited,savedAt:new Date().toISOString()};
- try{sessionStorage.setItem("designKitSource",JSON.stringify(project));return true}catch(e){status("Não foi possível guardar a importação nesta sessão. O conteúdo excede o espaço disponível no armazenamento do navegador.","error");return false}
+ try{localStorage.setItem("designKitSource",JSON.stringify(project));sessionStorage.setItem("designKitSource",JSON.stringify(project));return true}catch(e){status("Não foi possível guardar a importação neste navegador. O conteúdo pode exceder o espaço disponível no armazenamento.","error");return false}
 }
 let currentSource={css:"",html:"",baseUrl:""};
 function consume(css,html,name,baseUrl="",restore=false){
@@ -238,7 +238,7 @@ function exportAs(type){
  if(type==="html"){const body='<h1>Relatório de extração</h1><p>Fonte: '+esc(report.source)+'</p><h2>Cores</h2><ul>'+report.colors.map(c=>'<li>'+esc(c.value)+'</li>').join("")+'</ul><h2>Fontes</h2><ul>'+report.fonts.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><h2>Medidas</h2><ul>'+report.sizes.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><h2>Variáveis</h2><ul>'+report.variables.map(x=>'<li>'+esc(x.name)+': '+esc(x.value)+'</li>').join("")+'</ul><h2>Seletores</h2><p>'+report.selectors.map(esc).join(", ")+'</p>';download(base+"-report.html",'<!doctype html><meta charset="utf-8"><title>Relatório de extração</title>'+body,"text/html")}
 }
 function restoreProject(){
- try{const saved=JSON.parse(sessionStorage.getItem("designKitSource")||"null");if(!saved)return;
+ try{const raw=localStorage.getItem("designKitSource")||sessionStorage.getItem("designKitSource");if(!raw)return;const saved=JSON.parse(raw);
  currentSource={css:saved.css||"",html:saved.html||"",baseUrl:saved.baseUrl||""};report=saved.report||parse(currentSource.css,currentSource.html,saved.name||"Importação anterior");edited=saved.edited||{};render();status("Projeto restaurado: "+report.source+". A importação e as edições foram preservadas nesta aba.","ok");
  }catch(e){status("Não foi possível recuperar a importação anterior: "+e.message,"error")}
 }
