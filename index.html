@@ -189,12 +189,18 @@ function render(){
  $("preview").innerHTML=r.colors.slice(0,24).map(c=>'<div class="item swatch"><span class="chip" style="background:'+esc(c.value)+'"></span><span>'+esc(c.value)+'<small>amostra direta da fonte</small></span></div>').join("")||'<div class="hint">Sem valores para pré-visualizar.</div>';
  $("edits").innerHTML=r.colors.filter(c=>/^#[0-9a-f]{6}$/i.test(c.value)).map((c,i)=>'<div class="item edit"><input type="color" data-edit="'+i+'" value="'+(edited[i]||c.value)+'"><span>'+esc(c.value)+'<small>'+(edited[i]?"editado":"original extraído")+'</small></span></div>').join("")||'<div class="hint">Edição manual disponível para cores hexadecimais de seis dígitos.</div>';
  document.querySelectorAll("[data-export]").forEach(b=>b.disabled=!(r.colors.length||r.fonts.length||r.sizes.length||r.variables.length||r.selectors.length));
- document.querySelectorAll("[data-edit]").forEach(el=>el.addEventListener("input",()=>{edited[el.dataset.edit]=el.value;render()}));
+ document.querySelectorAll("[data-edit]").forEach(el=>el.addEventListener("input",()=>{edited[el.dataset.edit]=el.value;saveProject();render()}));
 }
-function consume(css,html,name,baseUrl=""){
+function saveProject(){
+ if(!report)return;
+ const project={version:1,css:currentSource.css,html:currentSource.html,name:report.source,baseUrl:currentSource.baseUrl,report,edited,savedAt:new Date().toISOString()};
+ try{sessionStorage.setItem("designKitSource",JSON.stringify(project));return true}catch(e){status("Não foi possível guardar a importação nesta sessão. O conteúdo excede o espaço disponível no armazenamento do navegador.","error");return false}
+}
+let currentSource={css:"",html:"",baseUrl:""};
+function consume(css,html,name,baseUrl="",restore=false){
  if(!css.trim()&&!html.trim())throw Error("A fonte está vazia ou não contém HTML/CSS legível.");
- report=parse(css,html,name);edited={};
- try{sessionStorage.setItem("designKitSource",JSON.stringify({css,html,name,baseUrl, savedAt:new Date().toISOString()}));}catch(e){status("Análise concluída, mas a fonte é grande demais para manter a pré-visualização entre páginas. Use arquivos menores.","error");}
+ currentSource={css,html,baseUrl};report=parse(css,html,name);edited={};
+ if(!restore)saveProject();
  render();
  const total=report.colors.length+report.fonts.length+report.sizes.length+report.variables.length+report.selectors.length;
  if(!total)status("A fonte foi lida, mas nenhuma propriedade compatível foi identificada. Nenhum dado fictício foi adicionado.","error");
@@ -231,6 +237,12 @@ function exportAs(type){
  if(type==="svg"){const colors=report.colors.slice(0,80),h=Math.max(120,90+Math.ceil(colors.length/4)*100);const blocks=colors.map((c,i)=>{const x=20+(i%4)*190,y=75+Math.floor(i/4)*100;return '<rect x="'+x+'" y="'+y+'" width="160" height="54" fill="'+esc(c.value)+'" stroke="#777"/><text x="'+x+'" y="'+(y+75)+'" fill="#eee" font-size="12">'+esc(c.value)+'</text>'}).join("");download(base+"-colors.svg",'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="'+h+'" viewBox="0 0 800 '+h+'"><rect width="100%" height="100%" fill="#101820"/><text x="20" y="35" fill="#fff" font-size="18">Cores encontradas em '+esc(report.source)+'</text>'+blocks+'</svg>',"image/svg+xml")}
  if(type==="html"){const body='<h1>Relatório de extração</h1><p>Fonte: '+esc(report.source)+'</p><h2>Cores</h2><ul>'+report.colors.map(c=>'<li>'+esc(c.value)+'</li>').join("")+'</ul><h2>Fontes</h2><ul>'+report.fonts.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><h2>Medidas</h2><ul>'+report.sizes.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><h2>Variáveis</h2><ul>'+report.variables.map(x=>'<li>'+esc(x.name)+': '+esc(x.value)+'</li>').join("")+'</ul><h2>Seletores</h2><p>'+report.selectors.map(esc).join(", ")+'</p>';download(base+"-report.html",'<!doctype html><meta charset="utf-8"><title>Relatório de extração</title>'+body,"text/html")}
 }
+function restoreProject(){
+ try{const saved=JSON.parse(sessionStorage.getItem("designKitSource")||"null");if(!saved)return;
+ currentSource={css:saved.css||"",html:saved.html||"",baseUrl:saved.baseUrl||""};report=saved.report||parse(currentSource.css,currentSource.html,saved.name||"Importação anterior");edited=saved.edited||{};render();status("Projeto restaurado: "+report.source+". A importação e as edições foram preservadas nesta aba.","ok");
+ }catch(e){status("Não foi possível recuperar a importação anterior: "+e.message,"error")}
+}
+restoreProject();
 $("loadUrl").addEventListener("click",importUrl);
 $("url").addEventListener("keydown",e=>{if(e.key==="Enter")importUrl()});
 $("files").addEventListener("change",e=>{if(e.target.files.length)importFiles([...e.target.files]).catch(err=>status(err.message,"error"))});
