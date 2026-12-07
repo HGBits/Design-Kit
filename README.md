@@ -4,13 +4,17 @@ Ferramenta web para extrair propriedades visuais de HTML/CSS e selecionar compon
 
 ## Instalação
 
-Na raiz deste repositório:
+O Design Kit usa Python 3.10 ou superior e não precisa ser instalado com `pip`.
+
+Dê permissão de execução ao launcher e crie um link em `~/.local/bin`:
 
 ```bash
-python -m pip install .
+chmod +x /caminho/para/Design-Kit/bin/design-kit
+mkdir -p ~/.local/bin
+ln -s /caminho/para/Design-Kit/bin/design-kit ~/.local/bin/design-kit
 ```
 
-A instalação cria o comando `design-kit` e permite executá-lo a partir de qualquer diretório.
+Certifique-se de que `~/.local/bin` está no seu `PATH`. O link aponta para o repositório, portanto mantenha a pasta do Design Kit no mesmo lugar.
 
 ## Uso
 
@@ -27,10 +31,10 @@ Ou passe o caminho de outro projeto:
 design-kit ~/Projetos/meu-site
 ```
 
-Também é possível usar o módulo Python:
+Também é possível executar o launcher diretamente, sem criar o link:
 
 ```bash
-python -m design_kit .
+/caminho/para/Design-Kit/bin/design-kit .
 ```
 
 O navegador abre o Design Kit e importa automaticamente o `index.html` do diretório. Se não houver `index.html`, será usado o primeiro arquivo HTML encontrado. As folhas CSS locais ligadas por `<link rel="stylesheet">` e os blocos `<style>` são incluídos na análise.
@@ -47,9 +51,13 @@ Requer Python 3.10 ou superior. Não há dependências Python externas em tempo 
 
 ## Desinstalação
 
+Remova o link simbólico:
+
 ```bash
-python -m pip uninstall hgbits-design-kit
+rm ~/.local/bin/design-kit
 ```
+
+Isso não remove o repositório nem os arquivos do projeto.
 
 ## Limitações atuais
 

@@ -35,13 +35,10 @@ def main() -> int:
         print("design-kit: a porta deve estar entre 1 e 65535.", file=sys.stderr)
         return 2
 
-    # In a source checkout, the existing site files live beside this package.
-    # In an installed wheel, setuptools places the same files in sys.prefix.
+    # The Bash launcher adds the repository root to PYTHONPATH.
     source_root = Path(__file__).resolve().parent.parent
     if not (source_root / "index.html").is_file():
-        source_root = Path(sys.prefix)
-    if not (source_root / "index.html").is_file():
-        print("design-kit: arquivos da interface não encontrados na instalação.", file=sys.stderr)
+        print("design-kit: arquivos da interface não encontrados no repositório.", file=sys.stderr)
         return 2
 
     url = f"http://127.0.0.1:{args.port}/__design_kit__/launch"
