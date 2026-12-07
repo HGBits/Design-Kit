@@ -72,14 +72,18 @@ function apply(){
  Object.entries(colors).forEach(([k,v])=>root.style.setProperty("--"+({bg:"bg",panel:"panel",header:"panel2",blue:"blue",blueDim:"blue-dim",fg:"fg",muted:"muted",yellow:"yellow"}[k]),v));
  font=$("fontFamily").value.trim()||font;root.style.setProperty("--mono",font);
  $("previewBrand").textContent=$("brandName").value||"Projeto";
- render();
+ renderVisuals();
 }
-function render(){
- $("colorEditors").innerHTML=Object.entries(colors).map(([k,v])=>'<label class="color-edit"><input type="color" data-color="'+k+'" value="'+v+'"><span>'+labels[k]+'</span><code>'+v+'</code></label>').join("");
+function renderVisuals(){
  $("swatches").innerHTML=Object.entries(colors).map(([k,v])=>'<div class="swatch"><div class="swatch-color" style="background:'+v+'"></div><div class="swatch-meta"><b>'+labels[k]+'</b>'+v+'</div></div>').join("");
  const vals=[["Tipografia",font],["Cor de fundo",colors.bg],["Borda",colors.blueDim],["Raio padrão","6–8 px"],["Espaçamento","8 / 16 / 24 px"],["Largura editorial","66ch"]];
  $("tokens").innerHTML=vals.map(([a,b])=>'<div class="token"><span>'+a+'</span>'+String(b).replace(/</g,"&lt;")+'</div>').join("");
+ $("colorEditors").querySelectorAll(".color-edit").forEach(el=>{const input=el.querySelector("input");el.querySelector("code").textContent=colors[input.dataset.color];input.value=colors[input.dataset.color]});
+}
+function render(){
+ $("colorEditors").innerHTML=Object.entries(colors).map(([k,v])=>'<label class="color-edit"><input type="color" data-color="'+k+'" value="'+v+'"><span>'+labels[k]+'</span><code>'+v+'</code></label>').join("");
  $("colorEditors").querySelectorAll("input").forEach(el=>el.addEventListener("input",()=>{colors[el.dataset.color]=el.value;apply()}));
+ renderVisuals();
 }
 function parseCss(css){
  const aliases={bg:["--bg","background-color"],panel:["--bg-card","--card-bg"],header:["--bg-header"],blue:["--blue","--accent","--link"],blueDim:["--blue-dim","--border"],fg:["--fg","--text"],muted:["--fg-dim","--muted"],yellow:["--yellow","--accent-secondary"]};
@@ -124,7 +128,7 @@ $("fontFamily").addEventListener("change",apply);$("brandName").addEventListener
 $("reset").addEventListener("click",()=>{colors={...defaults};font='ui-monospace, "JetBrains Mono", "Cascadia Code", monospace';$("fontFamily").value=font;$("brandName").value="HGBits";apply();setStatus("Identidade HGBits restaurada.","ok")});
 document.querySelectorAll("[data-export]").forEach(b=>b.addEventListener("click",()=>exportFile(b.dataset.export)));
 $("print").addEventListener("click",()=>window.print());
-apply();
+apply();render();
 })();
 </script>
 </body>
