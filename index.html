@@ -1,132 +1,198 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101820"><title>Design Kit | HGBits</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>HGBits Design Kit</title>
 <style>
+:root{color-scheme:dark;--bg:#080808;--surface:#101114;--surface2:#17191e;--line:#30333b;--line2:#454b58;--text:#f5f6fa;--muted:#a5a9b5;--yellow:#ffd600;--blue:#00a8ff;--radius:15px}
 *{box-sizing:border-box}
-:root{color-scheme:dark;--bg:#080d16;--surface:#101a2a;--surface-2:#15233a;--line:#263b59;--line-strong:#42618a;--text:#f5f7fb;--muted:#9baec8;--soft:#cbd7e8;--blue:#2878f0;--blue-bright:#4b91ff;--yellow:#ffd43b;--yellow-ink:#211b05;--danger:#ff8e8e;--radius:12px}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% -15%,#163c78 0,transparent 37%),var(--bg);color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.005em}
-header{height:68px;display:flex;align-items:center;padding:0 max(24px,calc((100% - 1320px)/2));border-bottom:1px solid #263b59;background:#080e19ed;position:relative;z-index:2}
-header strong{display:flex;align-items:center;gap:12px;font:700 .9rem/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
-header strong:before{content:"";width:26px;height:26px;border-radius:7px;background:var(--yellow);box-shadow:0 0 24px #ffd43b35;display:block}
-header strong:after{content:"";position:absolute;left:max(33px,calc((100% - 1302px)/2 + 9px));width:8px;height:8px;border:2px solid var(--yellow-ink);border-radius:2px;transform:rotate(45deg)}
-main{max-width:1320px;margin:auto;padding:54px 24px 80px}
-.intro{max-width:none;margin:0 0 34px;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:260px;position:relative;overflow:hidden;border:1px solid #263b59;border-radius:16px;padding:30px 34px;background:linear-gradient(110deg,#0a111e 0%,#101a2a 60%,#171d27 100%);box-shadow:0 20px 60px #0005}.intro-copy{max-width:680px;position:relative;z-index:1}.mascot{width:min(34%,390px);height:230px;object-fit:contain;object-position:center;filter:drop-shadow(0 12px 24px #0009);flex:none;mask-image:linear-gradient(90deg,transparent 0%,#000 18%)}
-.source-label{display:inline-flex;align-items:center;gap:9px;color:var(--yellow);font:600 .68rem/1.2 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
-.source-label:before{content:"";width:20px;height:1px;background:var(--yellow)}
-.intro h1{font-size:clamp(2.15rem,5vw,3.65rem);line-height:1.03;letter-spacing:-.055em;margin:16px 0 14px;font-weight:650}
-.muted,.hint{color:var(--muted)}.intro p{font-size:1rem;max-width:650px;line-height:1.75;margin:0}
-.layout{display:grid;grid-template-columns:minmax(290px,.72fr) minmax(0,1.7fr);gap:18px;align-items:start}
-.panel{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:linear-gradient(155deg,#14223a 0%,#101a2a 72%);min-width:0;box-shadow:0 18px 55px #00000030}
-.panel>h2{font:600 .75rem/1.3 ui-monospace,monospace;letter-spacing:.13em;color:var(--soft);margin:0 0 22px;text-transform:uppercase}
-.panel h3{font:600 .78rem/1.4 ui-monospace,monospace;letter-spacing:.08em;margin:0 0 13px;color:var(--soft);text-transform:uppercase}
-label{display:block;font-size:.76rem;font-weight:600;color:#d5dfed;margin:0 0 8px}
-input,textarea,button{font:inherit}
-input[type=url],textarea{width:100%;padding:12px 13px;background:#080f1c;border:1px solid #344b6c;border-radius:8px;color:var(--text);outline:none;transition:border-color .18s,box-shadow .18s}
-input[type=url]:focus,textarea:focus{border-color:var(--blue-bright);box-shadow:0 0 0 3px #2878f025}
-textarea{resize:vertical;min-height:116px;line-height:1.55}
-.row{display:flex;gap:8px}.row>*{min-width:0}
-.btn{border:1px solid #405a7d;background:#1a2a43;color:var(--text);border-radius:8px;padding:10px 13px;cursor:pointer;font-size:.78rem;font-weight:600;transition:background .18s,border-color .18s,transform .18s}
-.btn:hover:not(:disabled){border-color:var(--blue-bright);background:#203b63;transform:translateY(-1px)}
-.btn.primary{background:var(--yellow);color:var(--yellow-ink);border-color:var(--yellow);font-weight:750}
-.btn.primary:hover:not(:disabled){background:#ffe477;border-color:#ffe477}
-.btn:disabled{opacity:.34;cursor:not-allowed}
-input[type=file]{width:100%;font-size:.76rem;color:var(--muted)}
-input[type=file]::file-selector-button{border:1px solid #405a7d;border-radius:6px;padding:8px 10px;margin-right:10px;background:#1a2a43;color:var(--text);font:600 .75rem system-ui;cursor:pointer}
-.hint{font-size:.72rem;line-height:1.65;margin:9px 0 0}
-.status{font-size:.75rem;line-height:1.5;min-height:42px;margin-top:17px;padding:10px 12px;border-radius:7px;background:#080f1c;border:1px solid var(--line);color:var(--muted)}
-.status.error{color:var(--danger);border-color:#6a3b43;background:#211418}.status.ok{color:var(--yellow);border-color:#66551d;background:#211d0d}
-.section{border-top:1px solid var(--line);margin-top:22px;padding-top:19px}
-.empty{min-height:310px;border:1px dashed #3c5680;border-radius:10px;padding:42px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);background:radial-gradient(ellipse at center,#1b3b681f,transparent 70%)}
-.empty:before{content:"";width:54px;height:54px;border:1px solid #4a6790;border-radius:15px;margin-bottom:20px;background:linear-gradient(135deg,#1b3760,#0b1423);box-shadow:inset 0 0 0 7px #ffffff04}
-.empty:after{content:"Aguardando dados de origem";display:block;margin-top:9px;color:#8da4c5;font:.66rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:22px}
-.stat{padding:13px 14px;border:1px solid var(--line);border-radius:9px;background:#0b1422}
-.stat b{display:block;font:600 1.55rem/1.2 ui-monospace,monospace;color:var(--text)}
-.stat span{display:block;font-size:.68rem;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:.08em}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.item{min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#0b1422;font-size:.77rem;overflow-wrap:anywhere;color:#e0e8f4}
-.item small{display:block;color:var(--muted);font-size:.68rem;margin-top:4px}
-.swatch{display:flex;align-items:center;gap:11px}.chip{width:35px;height:35px;flex:none;border:1px solid #ffffff30;border-radius:7px;box-shadow:inset 0 0 0 1px #00000012}
-.toolbar{display:flex;flex-wrap:wrap;gap:7px}.toolbar .btn{font-size:.72rem;padding:8px 11px}
-.tag{display:inline-block;border:1px solid #3c5680;border-radius:4px;padding:3px 6px;margin:2px;font:.66rem ui-monospace,monospace;color:#b8c9e2;background:#142541}
-.edit{display:flex;align-items:center;gap:10px}
-.edit input[type=color]{width:36px;height:32px;padding:2px;border:1px solid #3c5680;border-radius:6px;background:#080f1c;cursor:pointer}
-.edit input[type=text]{width:100px;padding:5px;background:#080f1c;color:var(--text);border:1px solid #405a7d;border-radius:5px}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background:linear-gradient(135deg,transparent 0 48%,#00a8ff16 48.1% 48.3%,transparent 48.4%),linear-gradient(135deg,transparent 0 76%,#ffd60012 76.1% 76.25%,transparent 76.35%);z-index:-1}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.topbar{height:82px;border-bottom:1px solid #34302a;background:#08090cf2;display:flex;align-items:center;position:relative;z-index:5}
+.top-inner{width:min(1440px,100%);margin:auto;padding:0 34px;display:flex;align-items:center;gap:42px}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;min-width:290px}
+.brand-mark{width:48px;height:48px;object-fit:contain}
+.brand-name{font-size:1.15rem;line-height:1.05;font-weight:850;letter-spacing:.025em}
+.brand-name span{display:block;color:var(--yellow);font-size:.77rem;letter-spacing:.16em;margin-top:5px}
+.nav{display:flex;align-items:center;gap:9px;height:82px}
+.nav a{height:100%;display:flex;align-items:center;padding:0 18px;text-decoration:none;color:#b7bbc7;border-bottom:3px solid transparent;font-weight:650}
+.nav a.active{color:var(--yellow);border-color:var(--yellow)}
+.nav a:hover{color:white}
+.top-actions{margin-left:auto;display:flex;gap:10px}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#11151c;color:var(--yellow);font-size:1.1rem}
+main{width:min(1440px,100%);margin:auto;padding:42px 34px 50px}
+.hero{min-height:330px;position:relative;overflow:hidden;display:flex;align-items:center;border-bottom:1px solid #7b6615;padding:20px 12px 34px;margin-bottom:26px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#080b12 0%,#080b12ed 44%,#080b1270 70%,transparent 100%),linear-gradient(135deg,transparent 64%,#00a8ff23 64.1% 64.5%,transparent 64.6%);z-index:1}
+.hero:after{content:"";position:absolute;right:0;top:0;width:36%;height:100%;border-top:1px solid var(--blue);border-right:1px solid var(--yellow);transform:skewX(-35deg) translateX(25%);opacity:.8}
+.hero-copy{position:relative;z-index:2;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid #77708e;border-radius:30px;padding:7px 13px;color:#f0eff7;font-size:.78rem;background:#10121bd9}
+.eyebrow:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--yellow);box-shadow:0 0 13px #ffd60080}
+h1{font-size:clamp(2.7rem,5.7vw,4.55rem);line-height:.99;letter-spacing:-.045em;margin:21px 0 18px;font-weight:850}
+h1 span{display:block;color:var(--yellow)}
+.hero p{max-width:650px;margin:0;border-left:3px solid var(--yellow);padding-left:20px;color:#c0c4d0;font-size:1.08rem;line-height:1.65}
+.hero-mascot{position:absolute;z-index:0;right:1%;bottom:-60px;width:min(43%,540px);height:410px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 15px 35px #000);mask-image:linear-gradient(90deg,transparent 0%,#000 22%)}
+.import-card{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(250px,.8fr);gap:28px;border:1px solid #464b5b;border-radius:17px;padding:27px 30px;background:linear-gradient(120deg,#11141cf5,#090d16f7);box-shadow:0 20px 55px #0009;margin-bottom:34px}
+.import-card:before,.import-card:after{content:"";position:absolute;width:42px;height:42px;pointer-events:none}
+.import-card:before{top:-1px;left:-1px;border-top:5px solid var(--yellow);border-left:5px solid var(--yellow);border-radius:16px 0 0}
+.import-card:after{bottom:-1px;right:-1px;border-bottom:5px solid var(--yellow);border-right:5px solid var(--yellow);border-radius:0 0 16px}
+.import-main{min-width:0}
+.card-heading{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.heading-icon{font-size:2.5rem;line-height:1;color:var(--blue)}
+.card-heading h2{margin:0;font-size:1.65rem;letter-spacing:-.025em}
+.card-heading p{margin:2px 0 0;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:16px}
+.tab{border:1px solid #30333d;background:#11131a;color:#c4c8d4;padding:12px 10px;border-radius:9px;font-weight:650}
+.tab.active{background:#176be8;border-color:#438fff;color:white;box-shadow:0 0 0 1px #438fff inset}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.input-row{display:flex;gap:10px}
+.field{width:100%;min-width:0;background:#080b12;border:1px solid #51596b;border-radius:9px;color:white;padding:14px 16px;outline:none}
+.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #00a8ff20}
+textarea.field{resize:vertical;min-height:118px}
+.action{border:1px solid var(--yellow);border-radius:9px;background:var(--yellow);color:#171300;padding:12px 20px;font-weight:800;white-space:nowrap}
+.action:hover{background:#ffe34e}
+.action:disabled{opacity:.45;cursor:not-allowed}
+.secondary{border:1px solid var(--line2);border-radius:9px;background:#171b24;color:#e9ebf1;padding:11px 15px;font-weight:650}
+.secondary:hover{border-color:var(--blue)}
+.file-picker{border:1px dashed #535d70;background:#090d15;padding:16px;border-radius:9px;width:100%;color:var(--muted)}
+.hint{font-size:.76rem;line-height:1.55;color:var(--muted);margin:10px 0 0}
+.status{min-height:22px;margin-top:12px;color:#b8c1d2;font-size:.8rem}
+.status.error{color:#ff9292}.status.ok{color:var(--yellow)}
+.how{border-left:1px solid #5a6170;padding:12px 0 10px 28px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.how-title{display:flex;align-items:center;gap:12px;font-size:1.15rem;font-weight:800;margin-bottom:14px}
+.how-title span{color:var(--yellow);font-size:1.9rem}
+.how p{color:#b6bbc8;line-height:1.65;margin:0 0 14px}
+.how a{color:var(--yellow);font-weight:700;text-decoration:none}
+.features{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0 3px 30px}
+.feature{min-height:148px;border:1px solid #343844;border-radius:13px;padding:17px 18px;background:linear-gradient(145deg,#10131b,#090b10);position:relative;overflow:hidden}
+.feature:after{content:"";position:absolute;right:-35px;top:25px;width:100px;height:1px;background:#00a8ff65;transform:rotate(-42deg)}
+.feature-icon{font-size:2rem;color:var(--yellow);line-height:1.2;margin-bottom:8px}
+.feature:nth-child(2) .feature-icon{color:#438fff}
+.feature h3{font-size:1rem;margin:0 0 3px}
+.feature p{font-size:.8rem;line-height:1.45;color:var(--muted);margin:0}
+.feature:last-child{border-color:var(--yellow)}
+.results{border:1px solid #353b49;border-radius:15px;background:#0e1118;padding:26px;margin:28px 0}
+.results-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.results-head h2{margin:0;font-size:1.4rem}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap}
+.toolbar button{font-size:.75rem;padding:9px 12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.stat{border:1px solid #343a47;border-radius:10px;padding:14px;background:#090c12}
+.stat b{display:block;font:750 1.8rem/1.2 ui-monospace,monospace;color:var(--yellow)}
+.stat span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.result-section{border-top:1px solid #303540;padding-top:18px;margin-top:20px}
+.result-section h3{margin:0 0 13px;font-size:.95rem}
+.tag{display:inline-block;border:1px solid #46516a;border-radius:5px;padding:3px 7px;margin:2px;font:.68rem ui-monospace,monospace;color:#b8c9e2;background:#151d2b}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.item{min-width:0;padding:11px 12px;border:1px solid #303744;border-radius:8px;background:#090d14;font-size:.78rem;overflow-wrap:anywhere;color:#e0e8f4}
+.item small{display:block;color:var(--muted);font-size:.69rem;margin-top:4px}
+.swatch{display:flex;align-items:center;gap:11px}.chip{width:35px;height:35px;flex:none;border:1px solid #ffffff30;border-radius:7px}
+.edit{display:flex;align-items:center;gap:10px}.edit input[type=color]{width:36px;height:32px;padding:2px;border:1px solid #3c5680;border-radius:6px;background:#080f1c}
+.empty{padding:36px;text-align:center;color:var(--muted);border:1px dashed #39465a;border-radius:10px}
+footer{border-top:1px solid #5a4b19;padding:20px 0;color:#9da2b1;font-size:.75rem;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.footer-brand{display:flex;align-items:center;gap:10px}.footer-brand img{width:32px;height:32px;object-fit:contain}
 .hidden{display:none!important}
-footer{color:#8196b3;font-size:.68rem;line-height:1.6;margin-top:25px;padding-top:16px;border-top:1px solid var(--line)}
-@media(max-width:850px){main{padding-top:38px}.layout{grid-template-columns:1fr}.panel{padding:20px}.intro{min-height:220px}.mascot{width:32%;height:190px}}
-@media(max-width:540px){header{height:58px;padding:0 16px}header strong:after{left:25px}main{padding:30px 13px 55px}.intro{margin-bottom:24px;padding:23px 19px;min-height:0;gap:8px}.intro h1{font-size:2.3rem}.intro-copy{max-width:100%}.mascot{width:38%;height:150px;align-self:flex-end;margin-right:-14px;margin-bottom:-16px;opacity:.9;mask-image:linear-gradient(90deg,transparent 0%,#000 25%)}.panel{padding:16px}.row{flex-direction:column}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.list{grid-template-columns:1fr}.empty{min-height:240px}}
-
-</style></head>
+body.light{--bg:#e8e8eb;--surface:#fff;--surface2:#f5f5f6;--text:#111;--muted:#555b66;color-scheme:light;background:#e8e8eb;color:#111}
+body.light .topbar,body.light .import-card,body.light .feature,body.light .results,body.light .panel{background:#f8f8fa;color:#111}
+body.light .field,body.light .file-picker,body.light .item,body.light .stat{background:#fff;color:#111}
+@media(max-width:1050px){.features{grid-template-columns:repeat(3,1fr)}.brand{min-width:230px}.hero-mascot{width:42%;opacity:.8}}
+@media(max-width:760px){.top-inner{padding:0 18px;gap:10px}.brand{min-width:0}.brand-mark{width:40px;height:40px}.brand-name{font-size:.95rem}.nav{margin-left:auto;gap:0}.nav a{padding:0 9px;font-size:.8rem}.nav a:nth-child(n+2){display:none}main{padding:24px 17px 35px}.hero{min-height:300px;padding:16px 5px 28px}.hero-copy{max-width:78%}.hero-mascot{width:48%;height:300px;right:-5%;bottom:-25px;opacity:.66}.import-card{grid-template-columns:1fr;padding:22px 19px;gap:15px}.how{border-left:0;border-top:1px solid #51596b;padding:17px 0 0}.features{grid-template-columns:repeat(2,1fr)}.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.topbar{height:66px}.nav{height:66px}.brand-name span{font-size:.65rem}.top-actions{display:none}main{padding:18px 12px 28px}.hero{min-height:270px}.hero-copy{max-width:100%}.hero-mascot{width:48%;height:230px;right:-12%;opacity:.4}.hero p{font-size:.92rem;max-width:95%}h1{font-size:2.65rem}.tabs{gap:4px}.tab{font-size:.75rem;padding:10px 4px}.input-row{flex-direction:column}.action{width:100%}.features{gap:9px}.feature{padding:13px;min-height:140px}.feature h3{font-size:.88rem}.feature p{font-size:.73rem}.stats{grid-template-columns:repeat(2,1fr)}.list{grid-template-columns:1fr}.results{padding:17px 13px}footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
 <body>
-<header><strong>HGBits / Design Kit</strong></header>
-<main>
-<section class="intro"><div class="intro-copy"><div class="source-label">Extrator de identidade visual</div><h1>Importe. Inspecione. Exporte.</h1><p class="muted">Nenhuma identidade é presumida. Esta ferramenta começa vazia e só apresenta propriedades encontradas nas fontes importadas. Valores inferidos e alterações manuais ficam identificados separadamente.</p></div><img class="mascot" src="assets/bytes-mascot.webp" alt="Bytes, mascote da HGBits, um lobo antropomórfico com headset e detalhes amarelos"></section>
-<div class="layout">
-<aside class="panel">
-<h2>01 / Fonte</h2>
-<label for="url">URL de uma página pública</label><div class="row"><input id="url" type="url" placeholder="https://exemplo.com"><button class="btn primary" id="loadUrl">Ler site</button></div>
-<p class="hint">A leitura depende de CORS. A ferramenta tenta obter o HTML e as folhas CSS vinculadas. Se o servidor bloquear a leitura, importe os arquivos manualmente.</p>
-<div class="section"><label for="files">Arquivos HTML e CSS</label><input id="files" type="file" accept=".css,.html,.htm,text/css,text/html" multiple></div>
-<div class="section"><label for="paste">Colar CSS ou HTML</label><textarea id="paste" rows="6" placeholder="Cole o conteúdo-fonte aqui."></textarea><button class="btn" id="readPaste" style="margin-top:8px">Analisar conteúdo</button></div>
-<div class="status" id="status" role="status">Aguardando uma fonte.</div>
-<div class="section"><h2>02 / Exportar dados</h2><div class="toolbar"><button class="btn" data-export="json" disabled>JSON</button><button class="btn" data-export="css" disabled>CSS</button><button class="btn" data-export="svg" disabled>Paleta SVG</button><button class="btn" data-export="html" disabled>Relatório HTML</button></div><p class="hint">Exportações indisponíveis até que pelo menos uma propriedade real seja identificada.</p></div>
-</aside>
-<section class="panel">
-<h2>03 / Resultado da análise</h2>
-<div id="empty" class="empty">Nenhuma fonte analisada. Importe um arquivo ou endereço para começar.</div>
-<div id="results" class="hidden">
-<div class="stats" id="stats"></div>
-<div class="section"><h3>Cores encontradas <span class="tag">extraído</span></h3><div id="colors" class="list"></div></div>
-<div class="section"><h3>Famílias tipográficas <span class="tag">extraído</span></h3><div id="fonts" class="list"></div></div>
-<div class="section"><h3>Medidas e dimensões <span class="tag">extraído</span></h3><div id="sizes" class="list"></div></div>
-<div class="section"><h3>Variáveis CSS <span class="tag">extraído</span></h3><div id="variables" class="list"></div></div>
-<div class="section"><h3>Seletores e componentes candidatos <span class="tag">inferido</span></h3><div id="selectors"></div></div>
-<div class="section"><h3>Pré-visualização dos valores extraídos</h3><div id="preview" class="list"></div></div>
-<div class="section"><h3>Edições manuais</h3><p class="hint">Editar uma cor cria uma cópia marcada como editada. O valor original extraído permanece registrado.</p><div id="edits" class="list"></div></div>
-</div>
-<footer>Processamento local no navegador. Arquivos e conteúdo não são enviados a um serviço externo por esta aplicação.</footer>
+<header class="topbar">
+ <div class="top-inner">
+  <a class="brand" href="#" aria-label="HGBits Design Kit início"><img class="brand-mark" src="assets/bytes-mascot.webp" alt=""><span class="brand-name">HGBits<span>DESIGN KIT</span></span></a>
+  <nav class="nav" aria-label="Navegação"><a class="active" href="#inicio">⌂ &nbsp; Início</a><a href="#como-funciona">ⓘ &nbsp; Sobre</a><a href="#resultados">⇩ &nbsp; Exportar</a></nav>
+  <div class="top-actions"><button class="icon-btn" id="themeToggle" title="Alternar tema" aria-label="Alternar tema">☼</button></div>
+ </div>
+</header>
+<main id="inicio">
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow">HGBits Design Kit</div><h1>Sua identidade visual,<span>em suas mãos.</span></h1><p>Importe o visual de qualquer site e exporte os elementos de design para usar no Canva, em seus projetos e muito mais.</p></div>
+ <img class="hero-mascot" src="assets/bytes-mascot.webp" alt="Bytes, mascote da HGBits, com headset e detalhes amarelos">
 </section>
-</div></main>
+<section class="import-card" aria-labelledby="import-title">
+ <div class="import-main">
+  <div class="card-heading"><div class="heading-icon">⇩</div><div><h2 id="import-title">Importar Projeto</h2><p class="muted">Escolha como você deseja importar o visual do site.</p></div></div>
+  <div class="tabs" role="tablist" aria-label="Método de importação">
+   <button class="tab active" data-tab="url" role="tab" aria-selected="true">↗ &nbsp; URL</button><button class="tab" data-tab="file" role="tab" aria-selected="false">▤ &nbsp; Arquivo</button><button class="tab" data-tab="paste" role="tab" aria-selected="false">&lt;/&gt; &nbsp; Colar CSS</button>
+  </div>
+  <div class="tab-panel active" id="tab-url"><div class="input-row"><input class="field" id="url" type="url" placeholder="https://exemplo.com" aria-label="URL do site"><button class="action" id="loadUrl">▶ &nbsp; Importar</button></div><p class="hint">A leitura depende das permissões CORS do site. Se o servidor bloquear o acesso, use a importação por arquivo ou cole o CSS.</p></div>
+  <div class="tab-panel" id="tab-file"><input class="file-picker" id="files" type="file" accept=".css,.html,.htm,text/css,text/html" multiple><p class="hint">Selecione arquivos CSS ou HTML. É possível importar vários arquivos de uma vez.</p></div>
+  <div class="tab-panel" id="tab-paste"><textarea class="field" id="paste" rows="4" placeholder="Cole aqui o CSS ou HTML do projeto..."></textarea><button class="action" id="readPaste" style="margin-top:9px">▶ &nbsp; Analisar conteúdo</button></div>
+  <div class="status" id="status" role="status" aria-live="polite">Aguardando uma fonte.</div>
+ </div>
+ <aside class="how" id="como-funciona"><div class="how-title"><span>ⓘ</span> Como funciona?</div><p>O Design Kit analisa os estilos do seu site, extrai cores, tipografia e componentes, e permite exportar tudo em diversos formatos.</p><a href="#resultados">Saiba mais &nbsp; →</a></aside>
+</section>
+<section class="features" aria-label="Recursos">
+ <article class="feature"><div class="feature-icon">●</div><h3>Paleta de Cores</h3><p>Extraia e edite as cores do seu projeto.</p></article>
+ <article class="feature"><div class="feature-icon">Aa</div><h3>Tipografia</h3><p>Descubra e reutilize as fontes utilizadas.</p></article>
+ <article class="feature"><div class="feature-icon">▦</div><h3>Componentes</h3><p>Identifique os elementos visuais do site.</p></article>
+ <article class="feature"><div class="feature-icon">⇩</div><h3>Exportação</h3><p>Salve em JSON, CSS, SVG, HTML e mais.</p></article>
+ <article class="feature"><div class="feature-icon">🚀</div><h3>Pronto para criar?</h3><p>Leve o visual do seu site para onde quiser.</p></article>
+</section>
+<section class="results hidden" id="resultados">
+ <div class="results-head"><h2>Resultado da análise</h2><div class="toolbar"><button class="secondary" data-export="json" disabled>JSON</button><button class="secondary" data-export="css" disabled>CSS</button><button class="secondary" data-export="svg" disabled>Paleta SVG</button><button class="secondary" data-export="html" disabled>Relatório HTML</button></div></div>
+ <div id="empty" class="empty">Nenhuma fonte analisada. Importe um arquivo ou endereço para começar.</div>
+ <div id="resultsContent" class="hidden">
+  <div class="stats" id="stats"></div>
+  <div class="result-section"><h3>Cores encontradas <span class="tag">extraído</span></h3><div id="colors" class="list"></div></div>
+  <div class="result-section"><h3>Famílias tipográficas <span class="tag">extraído</span></h3><div id="fonts" class="list"></div></div>
+  <div class="result-section"><h3>Medidas e dimensões <span class="tag">extraído</span></h3><div id="sizes" class="list"></div></div>
+  <div class="result-section"><h3>Variáveis CSS <span class="tag">extraído</span></h3><div id="variables" class="list"></div></div>
+  <div class="result-section"><h3>Seletores e componentes candidatos <span class="tag">inferido</span></h3><div id="selectors"></div></div>
+  <div class="result-section"><h3>Pré-visualização dos valores extraídos</h3><div id="preview" class="list"></div></div>
+  <div class="result-section"><h3>Edições manuais</h3><p class="hint">Editar uma cor cria uma cópia marcada como editada. O valor original extraído permanece registrado.</p><div id="edits" class="list"></div></div>
+ </div>
+</section>
+<footer><div class="footer-brand"><img src="assets/bytes-mascot.webp" alt=""> <span>HGBits Design Kit &nbsp; v1.0.0</span></div><span>Feito com 💛 por HGBits</span></footer>
+</main>
 <script>
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-let report=null, edited={};
-const colorNames=new Map();
+let report=null,edited={};
 function status(message,kind){$("status").textContent=message;$("status").className="status "+(kind||"")}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function unique(arr){return [...new Set(arr)]}
+function unique(a){return [...new Set(a)]}
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll("[data-tab]").forEach(x=>{x.classList.toggle("active",x===btn);x.setAttribute("aria-selected",String(x===btn))});
+ document.querySelectorAll(".tab-panel").forEach(x=>x.classList.toggle("active",x.id==="tab-"+btn.dataset.tab));
+}));
+$("themeToggle").addEventListener("click",()=>{document.body.classList.toggle("light");$("themeToggle").textContent=document.body.classList.contains("light")?"☾":"☼"});
 function extractColors(css){
- const found=new Map();
- const re=/(#[0-9a-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla)\(\s*[^)]+\)|\b(?:transparent|currentColor|black|white)\b)/gi;
- let m;while((m=re.exec(css))){const value=m[0].trim();const key=value.toLowerCase();if(!found.has(key))found.set(key,{value,source:"extraído"})}
+ const found=new Map(),re=/(#[0-9a-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla)\(\s*[^)]+\)|\b(?:transparent|currentColor|black|white)\b)/gi;let m;
+ while((m=re.exec(css))){const value=m[0].trim(),key=value.toLowerCase();if(!found.has(key))found.set(key,{value,source:"extraído"})}
  return [...found.values()];
 }
-function parse(css,html,sourceName){
- const variables=[];const varRe=/(--[\w-]+)\s*:\s*([^;{}]+)\s*;/g;let m;
+function parse(css,html,name){
+ const variables=[],varRe=/(--[\w-]+)\s*:\s*([^;{}]+)\s*;/g;let m;
  while((m=varRe.exec(css)))variables.push({name:m[1],value:m[2].trim()});
- const fonts=[];const fontRe=/(?:font-family)\s*:\s*([^;{}]+)/gi;while((m=fontRe.exec(css)))fonts.push(m[1].trim());
- const sizes=[];const sizeRe=/([\w-]+)\s*:\s*(-?(?:\d+\.?\d*|\.\d+)(?:px|rem|em|%|vh|vw|ch|pt))\s*;/gi;
- while((m=sizeRe.exec(css)))sizes.push({property:m[1],value:m[2]});
- const selectors=[];const selRe=/([^{}]+)\{[^{}]*\}/g;while((m=selRe.exec(css))){const selector=m[1].trim().replace(/\/\*[\s\S]*?\*\//g,"").trim();if(selector&&!selector.startsWith("@")&&selector.length<180)selectors.push(selector)}
- const htmlSelectors=html?[...html.matchAll(/class\s*=\s*["']([^"']+)["']/gi)].flatMap(x=>x[1].split(/\s+/).filter(Boolean).map(x=>"."+x)): [];
- return {source:sourceName,cssBytes:css.length,htmlBytes:html.length,colors:extractColors(css),fonts:unique(fonts),sizes:unique(sizes.map(x=>x.property+" = "+x.value)),variables,selectors:unique([...selectors,...htmlSelectors]).slice(0,500)};
+ const fonts=[],fontRe=/font-family\s*:\s*([^;{}]+)/gi;while((m=fontRe.exec(css)))fonts.push(m[1].trim());
+ const sizes=[],sizeRe=/([\w-]+)\s*:\s*(-?(?:\d+\.?\d*|\.\d+)(?:px|rem|em|%|vh|vw|ch|pt))\s*;/gi;
+ while((m=sizeRe.exec(css)))sizes.push(m[1]+" = "+m[2]);
+ const selectors=[],selRe=/([^{}]+)\{[^{}]*\}/g;while((m=selRe.exec(css))){const s=m[1].trim().replace(/\/\*[\s\S]*?\*\//g,"").trim();if(s&&!s.startsWith("@")&&s.length<180)selectors.push(s)}
+ const htmlSelectors=html?[...html.matchAll(/class\s*=\s*["']([^"']+)["']/gi)].flatMap(x=>x[1].split(/\s+/).filter(Boolean).map(x=>"."+x)):[];
+ return {source:name,colors:extractColors(css),fonts:unique(fonts),sizes:unique(sizes),variables,selectors:unique([...selectors,...htmlSelectors]).slice(0,500)};
 }
 function render(){
  const r=report;if(!r)return;
- $("empty").classList.add("hidden");$("results").classList.remove("hidden");
- const count=r=>r.length;
- $("stats").innerHTML=[["Cores",count(r.colors)],["Fontes",count(r.fonts)],["Medidas",count(r.sizes)],["Seletores",count(r.selectors)]].map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join("");
+ $("empty").classList.add("hidden");$("resultsContent").classList.remove("hidden");$("resultados").classList.remove("hidden");
+ $("stats").innerHTML=[["Cores",r.colors.length],["Fontes",r.fonts.length],["Medidas",r.sizes.length],["Seletores",r.selectors.length]].map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join("");
  $("colors").innerHTML=r.colors.length?r.colors.map((c,i)=>'<div class="item swatch"><span class="chip" style="background:'+esc(c.value)+'"></span><span>'+esc(c.value)+'<small>CSS · ocorrência '+(i+1)+'</small></span></div>').join(""):'<div class="hint">Nenhuma cor reconhecida.</div>';
  $("fonts").innerHTML=r.fonts.length?r.fonts.map(x=>'<div class="item">'+esc(x)+'</div>').join(""):'<div class="hint">Nenhuma declaração font-family encontrada.</div>';
  $("sizes").innerHTML=r.sizes.length?r.sizes.map(x=>'<div class="item">'+esc(x)+'</div>').join(""):'<div class="hint">Nenhuma medida reconhecida.</div>';
  $("variables").innerHTML=r.variables.length?r.variables.map(x=>'<div class="item"><b>'+esc(x.name)+'</b><small>'+esc(x.value)+'</small></div>').join(""):'<div class="hint">Nenhuma variável CSS encontrada.</div>';
  $("selectors").innerHTML=r.selectors.length?r.selectors.map(x=>'<span class="tag">'+esc(x)+'</span>').join(""):'<div class="hint">Nenhum seletor encontrado.</div>';
  $("preview").innerHTML=r.colors.slice(0,24).map(c=>'<div class="item swatch"><span class="chip" style="background:'+esc(c.value)+'"></span><span>'+esc(c.value)+'<small>amostra direta da fonte</small></span></div>').join("")||'<div class="hint">Sem valores para pré-visualizar.</div>';
- $("edits").innerHTML=r.colors.filter(c=>/^#[0-9a-f]{6}$/i.test(c.value)).map((c,i)=>'<div class="item edit"><input type="color" data-edit="'+i+'" value="'+(edited[i]||c.value)+'"><span>'+esc(c.value)+'<small>'+(edited[i]?"editado":"original extraído")+'</small></span></div>').join("")||'<div class="hint">Edição manual de cores disponível para cores hexadecimais de seis dígitos.</div>';
+ $("edits").innerHTML=r.colors.filter(c=>/^#[0-9a-f]{6}$/i.test(c.value)).map((c,i)=>'<div class="item edit"><input type="color" data-edit="'+i+'" value="'+(edited[i]||c.value)+'"><span>'+esc(c.value)+'<small>'+(edited[i]?"editado":"original extraído")+'</small></span></div>').join("")||'<div class="hint">Edição manual disponível para cores hexadecimais de seis dígitos.</div>';
  document.querySelectorAll("[data-export]").forEach(b=>b.disabled=!(r.colors.length||r.fonts.length||r.sizes.length||r.variables.length||r.selectors.length));
  document.querySelectorAll("[data-edit]").forEach(el=>el.addEventListener("input",()=>{edited[el.dataset.edit]=el.value;render()}));
 }
@@ -136,15 +202,15 @@ function consume(css,html,name){
  const total=report.colors.length+report.fonts.length+report.sizes.length+report.variables.length+report.selectors.length;
  if(!total)status("A fonte foi lida, mas nenhuma propriedade compatível foi identificada. Nenhum dado fictício foi adicionado.","error");
  else status("Análise concluída: "+total+" ocorrências/candidatos identificados em "+name+". Revise os resultados antes de exportar.","ok");
+ $("resultados").scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function importFiles(files){
  let css="",html="";const names=[];
- for(const f of files){const text=await f.text();names.push(f.name);if(/\.css$/i.test(f.name)||f.type==="text/css")css+="\n"+text;else if(/\.html?$/i.test(f.name)||f.type==="text/html")html+="\n"+text;else throw Error("Tipo de arquivo não suportado: "+f.name)}
- if(html){const doc=new DOMParser().parseFromString(html,"text/html");css+="\n"+[...doc.querySelectorAll("style")].map(x=>x.textContent).join("\n")}
+ for(const f of files){const t=await f.text();names.push(f.name);if(/\.css$/i.test(f.name)||f.type==="text/css")css+="\n"+t;else if(/\.html?$/i.test(f.name)||f.type==="text/html"){html+="\n"+t;const doc=new DOMParser().parseFromString(t,"text/html");css+="\n"+[...doc.querySelectorAll("style")].map(x=>x.textContent).join("\n")}else throw Error("Tipo de arquivo não suportado: "+f.name)}
  consume(css,html,names.join(", "));
 }
 async function importUrl(){
- const raw=$("url").value.trim();let url;try{url=new URL(raw);if(!["http:","https:"].includes(url.protocol))throw Error()}catch(e){status("Informe uma URL HTTP ou HTTPS válida.","error");return}
+ let url;try{url=new URL($("url").value.trim());if(!["http:","https:"].includes(url.protocol))throw Error()}catch(e){status("Informe uma URL HTTP ou HTTPS válida.","error");return}
  const button=$("loadUrl");button.disabled=true;button.textContent="Lendo…";
  try{
   const res=await fetch(url.href);if(!res.ok)throw Error("HTTP "+res.status);
@@ -152,12 +218,12 @@ async function importUrl(){
   let css=[...doc.querySelectorAll("style")].map(x=>x.textContent).join("\n");
   const links=[...doc.querySelectorAll('link[rel~="stylesheet"]')].map(x=>new URL(x.getAttribute("href"),url).href);
   let successes=0,failures=[];
-  for(const link of links){try{const r=await fetch(link);if(!r.ok)throw Error("HTTP "+r.status);css+="\n"+await r.text();successes++}catch(e){failures.push(link+" ("+e.message+")")}}
+  for(const link of links){try{const r=await fetch(link);if(!r.ok)throw Error("HTTP "+r.status);css+="\n"+await r.text();successes++}catch(e){failures.push(link)}}
   if(!css.trim()&&links.length)throw Error("HTML carregado, mas as folhas CSS não puderam ser lidas. CORS ou bloqueio do servidor. Importe os arquivos CSS manualmente.");
   consume(css,html,url.hostname+" · "+successes+"/"+links.length+" folhas CSS");
   if(failures.length)status("Leitura parcial. "+successes+" folhas obtidas; "+failures.length+" bloqueadas. Importe as restantes manualmente.","error");
  }catch(e){status("Falha na importação: "+e.message,"error")}
- finally{button.disabled=false;button.textContent="Ler site"}
+ finally{button.disabled=false;button.textContent="▶  Importar"}
 }
 function download(name,content,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function exportData(){return {source:report.source,extractedAt:new Date().toISOString(),extraction:{colors:report.colors,fonts:report.fonts,sizes:report.sizes,cssVariables:report.variables,selectors:report.selectors},manualEdits:Object.entries(edited).map(([i,value])=>({original:report.colors[Number(i)].value,value,status:"edited"})),limitations:"Extração textual de declarações CSS; não equivale a uma renderização completa do site."}}
@@ -165,12 +231,15 @@ function exportAs(type){
  if(!report)return;const data=exportData(),base="design-kit";
  if(type==="json")download(base+".json",JSON.stringify(data,null,2),"application/json");
  if(type==="css"){const lines=[":root {"];report.variables.forEach(v=>lines.push("  "+v.name+": "+v.value+";"));Object.entries(edited).forEach(([i,v])=>lines.push("  --imported-color-"+(Number(i)+1)+": "+v+";"));lines.push("}");download(base+".css",lines.join("\n"),"text/css")}
- if(type==="svg"){const colors=report.colors.slice(0,80);const h=Math.max(120,90+Math.ceil(colors.length/4)*100);const blocks=colors.map((c,i)=>{const x=20+(i%4)*190,y=75+Math.floor(i/4)*100;return '<rect x="'+x+'" y="'+y+'" width="160" height="54" fill="'+esc(c.value)+'" stroke="#777"/><text x="'+x+'" y="'+(y+75)+'" fill="#eee" font-size="12">'+esc(c.value)+'</text>'}).join("");const svg='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="'+h+'" viewBox="0 0 800 '+h+'"><rect width="100%" height="100%" fill="#101820"/><text x="20" y="35" fill="#fff" font-size="18">Cores encontradas em '+esc(report.source)+'</text>'+blocks+'</svg>';download(base+"-colors.svg",svg,"image/svg+xml")}
+ if(type==="svg"){const colors=report.colors.slice(0,80),h=Math.max(120,90+Math.ceil(colors.length/4)*100);const blocks=colors.map((c,i)=>{const x=20+(i%4)*190,y=75+Math.floor(i/4)*100;return '<rect x="'+x+'" y="'+y+'" width="160" height="54" fill="'+esc(c.value)+'" stroke="#777"/><text x="'+x+'" y="'+(y+75)+'" fill="#eee" font-size="12">'+esc(c.value)+'</text>'}).join("");download(base+"-colors.svg",'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="'+h+'" viewBox="0 0 800 '+h+'"><rect width="100%" height="100%" fill="#101820"/><text x="20" y="35" fill="#fff" font-size="18">Cores encontradas em '+esc(report.source)+'</text>'+blocks+'</svg>',"image/svg+xml")}
  if(type==="html"){const body='<h1>Relatório de extração</h1><p>Fonte: '+esc(report.source)+'</p><h2>Cores</h2><ul>'+report.colors.map(c=>'<li>'+esc(c.value)+'</li>').join("")+'</ul><h2>Fontes</h2><ul>'+report.fonts.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><h2>Medidas</h2><ul>'+report.sizes.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><h2>Variáveis</h2><ul>'+report.variables.map(x=>'<li>'+esc(x.name)+': '+esc(x.value)+'</li>').join("")+'</ul><h2>Seletores</h2><p>'+report.selectors.map(esc).join(", ")+'</p>';download(base+"-report.html",'<!doctype html><meta charset="utf-8"><title>Relatório de extração</title>'+body,"text/html")}
 }
 $("loadUrl").addEventListener("click",importUrl);
+$("url").addEventListener("keydown",e=>{if(e.key==="Enter")importUrl()});
 $("files").addEventListener("change",e=>{if(e.target.files.length)importFiles([...e.target.files]).catch(err=>status(err.message,"error"))});
-$("readPaste").addEventListener("click",()=>{try{const text=$("paste").value;const isHtml=/<html|<style|<link/i.test(text);if(isHtml){const doc=new DOMParser().parseFromString(text,"text/html");consume([...doc.querySelectorAll("style")].map(x=>x.textContent).join("\n"),text,"conteúdo colado")}else consume(text,"","CSS colado")}catch(e){status(e.message,"error")}});
+$("readPaste").addEventListener("click",()=>{try{const t=$("paste").value,isHtml=/<html|<style|<link/i.test(t);if(isHtml){const doc=new DOMParser().parseFromString(t,"text/html");consume([...doc.querySelectorAll("style")].map(x=>x.textContent).join("\n"),t,"conteúdo colado")}else consume(t,"","CSS colado")}catch(e){status(e.message,"error")}});
 document.querySelectorAll("[data-export]").forEach(b=>b.addEventListener("click",()=>exportAs(b.dataset.export)));
 })();
-</script></body></html>
+</script>
+</body>
+</html>
