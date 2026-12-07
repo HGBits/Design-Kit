@@ -1,135 +1,123 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#05070c">
-<title>HGBits Design Kit</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820"><title>Design Kit | HGBits</title>
 <style>
-:root{color-scheme:dark;--bg:#05070c;--panel:#0b1930;--panel2:#0a1a33;--blue:#4a90e2;--blue-dim:#163a63;--fg:#e7ebf2;--muted:#9aa7ba;--yellow:#ffcf3f;--mono:ui-monospace,"JetBrains Mono","Cascadia Code","Fira Code",Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--mono);background-image:radial-gradient(ellipse at 15% 0%,#10223c 0,transparent 42%)}
-button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
-header{border-bottom:1px solid var(--blue-dim);background:linear-gradient(180deg,var(--panel2),#071224);position:relative}
-header:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--yellow),var(--blue),var(--yellow))}
-.head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}.brand{font-size:1.3rem;font-weight:800;letter-spacing:.02em}.brand b{color:var(--blue)}.head small{color:var(--muted)}
-main{padding:38px 0 70px}.intro{max-width:760px;margin-bottom:28px}.eyebrow{color:var(--yellow);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}.intro h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;margin:.35rem 0 .8rem}.intro p{color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.4fr);gap:18px;align-items:start}.panel{background:linear-gradient(145deg,#10213a,#0b1425);border:1px solid var(--blue-dim);border-radius:9px;padding:20px;box-shadow:0 12px 40px #0004}.panel h2{font-size:1rem;margin:0 0 14px}.panel h3{font-size:.84rem;color:var(--muted);font-weight:500;margin:18px 0 9px}
-label{display:block;font-size:.78rem;color:var(--muted);margin:0 0 6px}.field{width:100%;background:#050b15;border:1px solid #254467;color:var(--fg);border-radius:5px;padding:10px 11px;min-width:0}.field:focus{outline:2px solid var(--blue);outline-offset:1px}.row{display:flex;gap:8px}.row>*{min-width:0}.btn{border:1px solid var(--blue-dim);border-radius:5px;background:#10243e;color:var(--fg);padding:9px 12px;font-size:.82rem;transition:.15s}.btn:hover{border-color:var(--blue);color:var(--blue)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#06101d;font-weight:800}.btn.accent{border-color:#927525;color:var(--yellow)}.btn:disabled{opacity:.5;cursor:wait}
-.note{font-size:.74rem;color:var(--muted);margin:8px 0 0}.status{font-size:.78rem;color:var(--muted);min-height:1.4em;margin-top:9px}.status.ok{color:#83d6a6}.status.err{color:#ff9b9b}
-.file{font-size:.76rem;color:var(--muted);width:100%}.separator{height:1px;background:#203754;margin:17px 0}.preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.preview-head h2{margin:0}.preview{border:1px solid var(--blue-dim);border-radius:8px;background:var(--bg);overflow:hidden}.preview-top{padding:24px;background:linear-gradient(180deg,var(--panel2),#071224);border-bottom:2px solid var(--blue)}.preview-logo{font-size:1.5rem;font-weight:800;letter-spacing:-.04em}.preview-logo:before{content:"~/";color:var(--blue)}.preview-top p{margin:5px 0 0;color:var(--muted);font-size:.85rem}.preview-body{padding:20px;display:grid;grid-template-columns:1fr 180px;gap:16px}.sample h3{font-size:1.2rem;color:var(--fg);margin:0 0 8px}.sample p{color:var(--muted);font-size:.84rem}.sample a{color:var(--blue)}.sample blockquote{margin:12px 0;padding:9px 13px;border-left:3px solid var(--yellow);background:#101e32;color:var(--fg);font-size:.8rem}.sample-code{background:#030812;border:1px solid var(--blue-dim);padding:10px;border-radius:4px;font-size:.76rem;color:var(--yellow)}
-.mini-card{background:var(--panel);border:1px solid var(--blue-dim);border-radius:6px;padding:12px;font-size:.76rem;color:var(--muted)}.mini-card strong{display:block;color:var(--fg);margin-bottom:7px}.pill{display:inline-block;padding:2px 6px;margin:2px;border:1px solid var(--yellow);color:var(--yellow);border-radius:3px;font-size:.7rem}.pill.blue{background:var(--blue);border-color:var(--blue);color:#071224}
-.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.swatch{border:1px solid #314a69;border-radius:6px;overflow:hidden;background:#08111e}.swatch-color{height:66px}.swatch-meta{padding:7px;font-size:.68rem;overflow-wrap:anywhere}.swatch-meta b{display:block;color:var(--fg);font-size:.72rem}.tokens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.token{background:#07111e;border:1px solid #1c3553;padding:10px;border-radius:5px;font-size:.75rem}.token span{display:block;color:var(--muted);font-size:.68rem}.editors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.color-edit{display:flex;align-items:center;gap:9px;background:#07111e;padding:8px;border:1px solid #1c3553;border-radius:5px}.color-edit input[type=color]{width:35px;height:30px;padding:0;border:0;background:none}.color-edit span{font-size:.73rem;flex:1}.color-edit code{font-size:.7rem;color:var(--muted)}
-.actions{display:flex;flex-wrap:wrap;gap:8px}.footer{margin-top:22px;color:var(--muted);font-size:.72rem;text-align:center}
-@media(max-width:850px){.grid{grid-template-columns:1fr}.preview-body{grid-template-columns:1fr 150px}}@media(max-width:540px){.wrap{width:min(100% - 22px,1180px)}.head{align-items:flex-start;flex-direction:column;gap:2px}.panel{padding:15px}.preview-body{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}.tokens{grid-template-columns:1fr}.row{flex-wrap:wrap}.row .btn{width:100%}}
-@media print{body{background:#fff;color:#111}.wrap{width:100%}header,.controls,.actions,.footer,.intro .eyebrow{display:none!important}main{padding:0}.panel,.preview{break-inside:avoid;box-shadow:none;background:#fff;color:#111;border-color:#aaa}.preview-top{background:#0a1a33!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.preview-body{color:#111}.sample h3,.swatch-meta b{color:#111}.grid{display:block}.grid>.panel:first-child{display:none}.panel{margin-bottom:15px}}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#e6edf3;font:15px/1.55 system-ui,sans-serif}header{border-bottom:1px solid #394b59;padding:20px max(20px,calc((100% - 1180px)/2));background:#17232d}header strong{font:700 1.1rem ui-monospace,monospace}main{max-width:1180px;margin:auto;padding:32px 20px 70px}.intro{max-width:780px;margin-bottom:24px}.intro h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:.2em 0}.muted,.hint{color:#a8b6c2}.layout{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.5fr);gap:18px;align-items:start}.panel{border:1px solid #394b59;border-radius:8px;padding:18px;background:#17232d;min-width:0}.panel h2{font-size:1rem;margin:0 0 14px}.panel h3{font-size:.85rem;margin:20px 0 8px;color:#a8b6c2}label{display:block;font-size:.8rem;color:#a8b6c2;margin:0 0 6px}input,textarea,button{font:inherit}input[type=url],textarea{width:100%;padding:10px;background:#0d151c;border:1px solid #526575;border-radius:5px;color:#e6edf3}textarea{resize:vertical}.row{display:flex;gap:8px}.row>*{min-width:0}.btn{border:1px solid #607585;background:#263946;color:#e6edf3;border-radius:5px;padding:9px 12px;cursor:pointer}.btn.primary{background:#d7e7f2;color:#101820;border-color:#d7e7f2;font-weight:700}.btn:disabled{opacity:.4;cursor:not-allowed}.btn:hover:not(:disabled){border-color:#f0c674}.hint{font-size:.76rem;margin:7px 0}.status{font-size:.8rem;min-height:1.5em;margin-top:10px}.status.error{color:#ff9b9b}.status.ok{color:#91d6a8}.section{border-top:1px solid #394b59;margin-top:18px;padding-top:16px}.empty{border:1px dashed #526575;border-radius:6px;padding:22px;text-align:center;color:#a8b6c2}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.stat{padding:10px;border:1px solid #394b59;border-radius:5px}.stat b{display:block;font-size:1.25rem}.stat span{font-size:.7rem;color:#a8b6c2}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.item{min-width:0;padding:9px;border:1px solid #394b59;border-radius:5px;background:#101820;font-size:.78rem;overflow-wrap:anywhere}.item small{display:block;color:#a8b6c2}.swatch{display:flex;align-items:center;gap:9px}.chip{width:32px;height:32px;flex:none;border:1px solid #ffffff33;border-radius:4px}.toolbar{display:flex;flex-wrap:wrap;gap:7px}.toolbar .btn{font-size:.78rem}.tag{display:inline-block;border:1px solid #526575;border-radius:3px;padding:1px 5px;margin:2px;font-size:.7rem;color:#c6d3dc}.source-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#a8b6c2}.edit{display:flex;align-items:center;gap:8px}.edit input[type=color]{width:34px;height:30px;padding:0;border:0;background:none}.edit input[type=text]{width:100px;padding:5px;background:#0d151c;color:#e6edf3;border:1px solid #526575;border-radius:4px}.hidden{display:none!important}footer{color:#a8b6c2;font-size:.75rem;margin-top:24px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}@media(max-width:520px){main{padding:22px 12px}.panel{padding:14px}.row{flex-direction:column}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.list{grid-template-columns:1fr}}
+</style></head>
 <body>
-<header><div class="wrap head"><div class="brand"><b>HGBits</b> / Design Kit</div><small>Identidade visual portátil · exportação aberta</small></div></header>
-<main class="wrap">
-<section class="intro"><div class="eyebrow">Design system extractor</div><h1>Leve o visual do blog para qualquer lugar.</h1><p>Importe o CSS do HGBits ou de outro site, revise as propriedades e exporte uma base visual reutilizável. Sem conta, sem servidor e sem prender seus arquivos a uma plataforma.</p></section>
-<div class="grid">
-<aside class="panel controls">
-<h2>01 / Importar identidade</h2>
-<label for="siteUrl">URL do site</label><div class="row"><input class="field" id="siteUrl" value="https://hgbits.github.io" placeholder="https://exemplo.com"><button class="btn primary" id="importUrl">Importar</button></div>
-<p class="note">Tenta localizar e ler as folhas CSS públicas do site. Se o servidor bloquear CORS, use o envio ou cole o CSS abaixo. Nenhum dado é enviado por esta ferramenta.</p>
-<div class="separator"></div>
-<label for="cssFile">Enviar arquivo CSS</label><input class="file" type="file" id="cssFile" accept=".css,text/css">
-<h3>Ou colar CSS</h3><textarea class="field" id="cssText" rows="5" placeholder="Cole aqui o conteúdo de style.css..."></textarea><button class="btn" id="parseCss" style="margin-top:8px">Extrair do CSS colado</button>
-<div class="separator"></div>
-<h2>02 / Ajustar tokens</h2>
-<div id="colorEditors" class="editors"></div>
-<h3>Tipografia</h3><label for="fontFamily">Família tipográfica</label><input class="field" id="fontFamily" value='ui-monospace, "JetBrains Mono", "Cascadia Code", monospace'>
-<h3>Nome do projeto</h3><input class="field" id="brandName" value="HGBits">
-<div class="status" id="status" role="status">Identidade inicial do HGBits carregada.</div>
+<header><strong>HGBits / Design Kit</strong></header>
+<main>
+<section class="intro"><div class="source-label">Extrator de identidade visual</div><h1>Importe. Inspecione. Exporte.</h1><p class="muted">Nenhuma identidade é presumida. Esta ferramenta começa vazia e só apresenta propriedades encontradas nas fontes importadas. Valores inferidos e alterações manuais ficam identificados separadamente.</p></section>
+<div class="layout">
+<aside class="panel">
+<h2>01 / Fonte</h2>
+<label for="url">URL de uma página pública</label><div class="row"><input id="url" type="url" placeholder="https://exemplo.com"><button class="btn primary" id="loadUrl">Ler site</button></div>
+<p class="hint">A leitura depende de CORS. A ferramenta tenta obter o HTML e as folhas CSS vinculadas. Se o servidor bloquear a leitura, importe os arquivos manualmente.</p>
+<div class="section"><label for="files">Arquivos HTML e CSS</label><input id="files" type="file" accept=".css,.html,.htm,text/css,text/html" multiple></div>
+<div class="section"><label for="paste">Colar CSS ou HTML</label><textarea id="paste" rows="6" placeholder="Cole o conteúdo-fonte aqui."></textarea><button class="btn" id="readPaste" style="margin-top:8px">Analisar conteúdo</button></div>
+<div class="status" id="status" role="status">Aguardando uma fonte.</div>
+<div class="section"><h2>02 / Exportar dados</h2><div class="toolbar"><button class="btn" data-export="json" disabled>JSON</button><button class="btn" data-export="css" disabled>CSS</button><button class="btn" data-export="svg" disabled>Paleta SVG</button><button class="btn" data-export="html" disabled>Relatório HTML</button></div><p class="hint">Exportações indisponíveis até que pelo menos uma propriedade real seja identificada.</p></div>
 </aside>
 <section class="panel">
-<div class="preview-head"><h2>03 / Pré-visualização</h2><button class="btn" id="reset">Restaurar HGBits</button></div>
-<div class="preview" id="preview">
-<div class="preview-top"><div class="preview-logo" id="previewBrand">HGBits</div><p>Notas sobre tecnologia, liberdade e cultura digital.</p></div>
-<div class="preview-body"><div class="sample"><h3>Conhecimento não precisa de permissão.</h3><p>Uma identidade editorial escura, com azul para navegação e amarelo reservado a destaques importantes.</p><p><a href="#">Links e referências</a> aparecem em azul, sem disputar atenção com o texto.</p><blockquote>Liberdade também é poder construir sobre o trabalho dos outros.</blockquote><div class="sample-code">const liberdade = "responsabilidade";</div></div><div class="mini-card"><strong>~/ navegação</strong><span class="pill blue">ARTIGOS</span><span class="pill blue">DIÁRIO</span><span class="pill">Privacidade</span><span class="pill">Tecnologia</span></div></div>
+<h2>03 / Resultado da análise</h2>
+<div id="empty" class="empty">Nenhuma fonte analisada. Importe um arquivo ou endereço para começar.</div>
+<div id="results" class="hidden">
+<div class="stats" id="stats"></div>
+<div class="section"><h3>Cores encontradas <span class="tag">extraído</span></h3><div id="colors" class="list"></div></div>
+<div class="section"><h3>Famílias tipográficas <span class="tag">extraído</span></h3><div id="fonts" class="list"></div></div>
+<div class="section"><h3>Medidas e dimensões <span class="tag">extraído</span></h3><div id="sizes" class="list"></div></div>
+<div class="section"><h3>Variáveis CSS <span class="tag">extraído</span></h3><div id="variables" class="list"></div></div>
+<div class="section"><h3>Seletores e componentes candidatos <span class="tag">inferido</span></h3><div id="selectors"></div></div>
+<div class="section"><h3>Pré-visualização dos valores extraídos</h3><div id="preview" class="list"></div></div>
+<div class="section"><h3>Edições manuais</h3><p class="hint">Editar uma cor cria uma cópia marcada como editada. O valor original extraído permanece registrado.</p><div id="edits" class="list"></div></div>
 </div>
-<h3>Paleta extraída</h3><div class="swatches" id="swatches"></div>
-<h3>Tokens de interface</h3><div class="tokens" id="tokens"></div>
-<div class="separator"></div>
-<h2>04 / Exportar</h2><div class="actions">
-<button class="btn primary" data-export="json">Design tokens · JSON</button><button class="btn" data-export="css">Variáveis · CSS</button><button class="btn" data-export="svg">Paleta · SVG</button><button class="btn" data-export="png">Prancha · PNG</button><button class="btn" data-export="html">Manual · HTML</button><button class="btn accent" id="print">Imprimir / PDF</button>
-</div><p class="note">O PNG é adequado para inserir no Canva. O SVG mantém os elementos vetoriais. O PDF é gerado pela opção de impressão do navegador.</p>
+<footer>Processamento local no navegador. Arquivos e conteúdo não são enviados a um serviço externo por esta aplicação.</footer>
 </section>
-</div>
-<p class="footer">HGBits Design Kit · execução local no navegador · arquivos exportados permanecem sob seu controle.</p>
-</main>
+</div></main>
 <script>
 (function(){
-const defaults={bg:"#05070c",panel:"#0b1930",header:"#0a1a33",blue:"#4a90e2",blueDim:"#163a63",fg:"#e7ebf2",muted:"#9aa7ba",yellow:"#ffcf3f"};
-const labels={bg:"Fundo",panel:"Cartões",header:"Cabeçalho",blue:"Azul",blueDim:"Azul escuro",fg:"Texto",muted:"Texto secundário",yellow:"Amarelo"};
-let colors={...defaults},font='ui-monospace, "JetBrains Mono", "Cascadia Code", monospace';
+"use strict";
 const $=id=>document.getElementById(id);
-function setStatus(msg,type=""){const s=$("status");s.textContent=msg;s.className="status "+type}
-function safeHex(v){return /^#[0-9a-f]{6}$/i.test(v)?v:null}
-function apply(){
- const root=document.documentElement;
- Object.entries(colors).forEach(([k,v])=>root.style.setProperty("--"+({bg:"bg",panel:"panel",header:"panel2",blue:"blue",blueDim:"blue-dim",fg:"fg",muted:"muted",yellow:"yellow"}[k]),v));
- font=$("fontFamily").value.trim()||font;root.style.setProperty("--mono",font);
- $("previewBrand").textContent=$("brandName").value||"Projeto";
- renderVisuals();
+let report=null, edited={};
+const colorNames=new Map();
+function status(message,kind){$("status").textContent=message;$("status").className="status "+(kind||"")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function unique(arr){return [...new Set(arr)]}
+function extractColors(css){
+ const found=new Map();
+ const re=/(#[0-9a-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla)\(\s*[^)]+\)|\b(?:transparent|currentColor|black|white)\b)/gi;
+ let m;while((m=re.exec(css))){const value=m[0].trim();const key=value.toLowerCase();if(!found.has(key))found.set(key,{value,source:"extraído"})}
+ return [...found.values()];
 }
-function renderVisuals(){
- $("swatches").innerHTML=Object.entries(colors).map(([k,v])=>'<div class="swatch"><div class="swatch-color" style="background:'+v+'"></div><div class="swatch-meta"><b>'+labels[k]+'</b>'+v+'</div></div>').join("");
- const vals=[["Tipografia",font],["Cor de fundo",colors.bg],["Borda",colors.blueDim],["Raio padrão","6–8 px"],["Espaçamento","8 / 16 / 24 px"],["Largura editorial","66ch"]];
- $("tokens").innerHTML=vals.map(([a,b])=>'<div class="token"><span>'+a+'</span>'+String(b).replace(/</g,"&lt;")+'</div>').join("");
- $("colorEditors").querySelectorAll(".color-edit").forEach(el=>{const input=el.querySelector("input");el.querySelector("code").textContent=colors[input.dataset.color];input.value=colors[input.dataset.color]});
+function parse(css,html,sourceName){
+ const variables=[];const varRe=/(--[\w-]+)\s*:\s*([^;{}]+)\s*;/g;let m;
+ while((m=varRe.exec(css)))variables.push({name:m[1],value:m[2].trim()});
+ const fonts=[];const fontRe=/(?:font-family)\s*:\s*([^;{}]+)/gi;while((m=fontRe.exec(css)))fonts.push(m[1].trim());
+ const sizes=[];const sizeRe=/([\w-]+)\s*:\s*(-?(?:\d+\.?\d*|\.\d+)(?:px|rem|em|%|vh|vw|ch|pt))\s*;/gi;
+ while((m=sizeRe.exec(css)))sizes.push({property:m[1],value:m[2]});
+ const selectors=[];const selRe=/([^{}]+)\{[^{}]*\}/g;while((m=selRe.exec(css))){const selector=m[1].trim().replace(/\/\*[\s\S]*?\*\//g,"").trim();if(selector&&!selector.startsWith("@")&&selector.length<180)selectors.push(selector)}
+ const htmlSelectors=html?[...html.matchAll(/class\s*=\s*["']([^"']+)["']/gi)].flatMap(x=>x[1].split(/\s+/).filter(Boolean).map(x=>"."+x)): [];
+ return {source:sourceName,cssBytes:css.length,htmlBytes:html.length,colors:extractColors(css),fonts:unique(fonts),sizes:unique(sizes.map(x=>x.property+" = "+x.value)),variables,selectors:unique([...selectors,...htmlSelectors]).slice(0,500)};
 }
 function render(){
- $("colorEditors").innerHTML=Object.entries(colors).map(([k,v])=>'<label class="color-edit"><input type="color" data-color="'+k+'" value="'+v+'"><span>'+labels[k]+'</span><code>'+v+'</code></label>').join("");
- $("colorEditors").querySelectorAll("input").forEach(el=>el.addEventListener("input",()=>{colors[el.dataset.color]=el.value;apply()}));
- renderVisuals();
+ const r=report;if(!r)return;
+ $("empty").classList.add("hidden");$("results").classList.remove("hidden");
+ const count=r=>r.length;
+ $("stats").innerHTML=[["Cores",count(r.colors)],["Fontes",count(r.fonts)],["Medidas",count(r.sizes)],["Seletores",count(r.selectors)]].map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join("");
+ $("colors").innerHTML=r.colors.length?r.colors.map((c,i)=>'<div class="item swatch"><span class="chip" style="background:'+esc(c.value)+'"></span><span>'+esc(c.value)+'<small>CSS · ocorrência '+(i+1)+'</small></span></div>').join(""):'<div class="hint">Nenhuma cor reconhecida.</div>';
+ $("fonts").innerHTML=r.fonts.length?r.fonts.map(x=>'<div class="item">'+esc(x)+'</div>').join(""):'<div class="hint">Nenhuma declaração font-family encontrada.</div>';
+ $("sizes").innerHTML=r.sizes.length?r.sizes.map(x=>'<div class="item">'+esc(x)+'</div>').join(""):'<div class="hint">Nenhuma medida reconhecida.</div>';
+ $("variables").innerHTML=r.variables.length?r.variables.map(x=>'<div class="item"><b>'+esc(x.name)+'</b><small>'+esc(x.value)+'</small></div>').join(""):'<div class="hint">Nenhuma variável CSS encontrada.</div>';
+ $("selectors").innerHTML=r.selectors.length?r.selectors.map(x=>'<span class="tag">'+esc(x)+'</span>').join(""):'<div class="hint">Nenhum seletor encontrado.</div>';
+ $("preview").innerHTML=r.colors.slice(0,24).map(c=>'<div class="item swatch"><span class="chip" style="background:'+esc(c.value)+'"></span><span>'+esc(c.value)+'<small>amostra direta da fonte</small></span></div>').join("")||'<div class="hint">Sem valores para pré-visualizar.</div>';
+ $("edits").innerHTML=r.colors.filter(c=>/^#[0-9a-f]{6}$/i.test(c.value)).map((c,i)=>'<div class="item edit"><input type="color" data-edit="'+i+'" value="'+(edited[i]||c.value)+'"><span>'+esc(c.value)+'<small>'+(edited[i]?"editado":"original extraído")+'</small></span></div>').join("")||'<div class="hint">Edição manual de cores disponível para cores hexadecimais de seis dígitos.</div>';
+ document.querySelectorAll("[data-export]").forEach(b=>b.disabled=!(r.colors.length||r.fonts.length||r.sizes.length||r.variables.length||r.selectors.length));
+ document.querySelectorAll("[data-edit]").forEach(el=>el.addEventListener("input",()=>{edited[el.dataset.edit]=el.value;render()}));
 }
-function parseCss(css){
- const aliases={bg:["--bg","background-color"],panel:["--bg-card","--card-bg"],header:["--bg-header"],blue:["--blue","--accent","--link"],blueDim:["--blue-dim","--border"],fg:["--fg","--text"],muted:["--fg-dim","--muted"],yellow:["--yellow","--accent-secondary"]};
- let found=0;
- for(const [key,names] of Object.entries(aliases)){
-  for(const name of names){const re=name.startsWith("--")?new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*:\\s*(#[0-9a-fA-F]{3,8})","i"):null;const m=re?css.match(re):null;if(m){let val=m[1];if(/^#[0-9a-f]{3}$/i.test(val))val="#"+val.slice(1).split("").map(c=>c+c).join("");if(safeHex(val)){colors[key]=val;found++;break}}}
- }
- const f=css.match(/--mono\s*:\s*([^;]+);/i)||css.match(/font-family\s*:\s*([^;]+);/i);if(f){font=f[1].trim();$("fontFamily").value=font}
- apply();setStatus(found?"Extração concluída: "+found+" cores identificadas. Revise a paleta antes de exportar.":"Não encontrei variáveis de cor reconhecíveis. Você ainda pode ajustar os tokens manualmente.",found?"ok":"");
+function consume(css,html,name){
+ if(!css.trim()&&!html.trim())throw Error("A fonte está vazia ou não contém HTML/CSS legível.");
+ report=parse(css,html,name);edited={};render();
+ const total=report.colors.length+report.fonts.length+report.sizes.length+report.variables.length+report.selectors.length;
+ if(!total)status("A fonte foi lida, mas nenhuma propriedade compatível foi identificada. Nenhum dado fictício foi adicionado.","error");
+ else status("Análise concluída: "+total+" ocorrências/candidatos identificados em "+name+". Revise os resultados antes de exportar.","ok");
+}
+async function importFiles(files){
+ let css="",html="";const names=[];
+ for(const f of files){const text=await f.text();names.push(f.name);if(/\.css$/i.test(f.name)||f.type==="text/css")css+="\n"+text;else if(/\.html?$/i.test(f.name)||f.type==="text/html")html+="\n"+text;else throw Error("Tipo de arquivo não suportado: "+f.name)}
+ if(html){const doc=new DOMParser().parseFromString(html,"text/html");css+="\n"+[...doc.querySelectorAll("style")].map(x=>x.textContent).join("\n")}
+ consume(css,html,names.join(", "));
 }
 async function importUrl(){
- const url=$("siteUrl").value.trim();if(!/^https?:\/\//i.test(url)){setStatus("Informe uma URL HTTP ou HTTPS válida.","err");return}
- const btn=$("importUrl");btn.disabled=true;btn.textContent="Lendo...";
+ const raw=$("url").value.trim();let url;try{url=new URL(raw);if(!["http:","https:"].includes(url.protocol))throw Error()}catch(e){status("Informe uma URL HTTP ou HTTPS válida.","error");return}
+ const button=$("loadUrl");button.disabled=true;button.textContent="Lendo…";
  try{
-  const page=await fetch(url,{mode:"cors"});if(!page.ok)throw Error("HTTP "+page.status);
-  const html=await page.text();const doc=new DOMParser().parseFromString(html,"text/html");
-  let links=[...doc.querySelectorAll('link[rel~="stylesheet"]')].map(x=>new URL(x.getAttribute("href"),url).href);
-  if(!links.length){const origin=new URL(url).origin;links=[origin+"/css/style.css",origin+"/style.css"]}
-  let cssParts=[];
-  for(const link of links.slice(0,12)){try{const r=await fetch(link);if(r.ok)cssParts.push(await r.text())}catch(e){}}
-  if(!cssParts.length)throw Error("O site não liberou a leitura das folhas CSS (CORS). Baixe o CSS e envie pelo campo abaixo.");
-  parseCss(cssParts.join("\n"));setStatus("CSS importado de "+new URL(url).hostname+".","ok");
- }catch(e){setStatus(e.message.includes("Failed to fetch")?"O navegador bloqueou a leitura por CORS. Baixe o CSS do site e envie o arquivo ou cole o conteúdo.":e.message,"err")}
- finally{btn.disabled=false;btn.textContent="Importar"}
+  const res=await fetch(url.href);if(!res.ok)throw Error("HTTP "+res.status);
+  const html=await res.text(),doc=new DOMParser().parseFromString(html,"text/html");
+  let css=[...doc.querySelectorAll("style")].map(x=>x.textContent).join("\n");
+  const links=[...doc.querySelectorAll('link[rel~="stylesheet"]')].map(x=>new URL(x.getAttribute("href"),url).href);
+  let successes=0,failures=[];
+  for(const link of links){try{const r=await fetch(link);if(!r.ok)throw Error("HTTP "+r.status);css+="\n"+await r.text();successes++}catch(e){failures.push(link+" ("+e.message+")")}}
+  if(!css.trim()&&links.length)throw Error("HTML carregado, mas as folhas CSS não puderam ser lidas. CORS ou bloqueio do servidor. Importe os arquivos CSS manualmente.");
+  consume(css,html,url.hostname+" · "+successes+"/"+links.length+" folhas CSS");
+  if(failures.length)status("Leitura parcial. "+successes+" folhas obtidas; "+failures.length+" bloqueadas. Importe as restantes manualmente.","error");
+ }catch(e){status("Falha na importação: "+e.message,"error")}
+ finally{button.disabled=false;button.textContent="Ler site"}
 }
-function download(name,blob){const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
-function data(){return {name:$("brandName").value||"Projeto",source:$("siteUrl").value,generatedAt:new Date().toISOString(),colors:{...colors},typography:{body:font,style:"monospace"},shape:{borderRadius:"6px",cardRadius:"8px"},spacing:[8,16,24],notes:"Valores extraídos ou ajustados no HGBits Design Kit."}}
-function svgString(){const entries=Object.entries(colors);return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440"><rect width="1200" height="440" fill="'+colors.bg+'"/><text x="48" y="62" fill="'+colors.fg+'" font-family="monospace" font-size="28" font-weight="bold">'+escapeXml($("brandName").value||"Projeto")+' / PALETA</text>'+entries.map(([k,v],i)=>{let x=48+(i%4)*280,y=100+Math.floor(i/4)*145;return '<rect x="'+x+'" y="'+y+'" width="240" height="82" rx="7" fill="'+v+'" stroke="'+colors.blueDim+'"/><text x="'+x+'" y="'+(y+108)+'" fill="'+colors.fg+'" font-family="monospace" font-size="18">'+labels[k]+'</text><text x="'+x+'" y="'+(y+132)+'" fill="'+colors.muted+'" font-family="monospace" font-size="16">'+v+'</text>'}).join("")+'</svg>'}
-function escapeXml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]))}
-function exportFile(type){
- const d=data(),base=(d.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"design-kit");
- if(type==="json")download(base+".json",new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));
- if(type==="css"){const css=":root {\n"+Object.entries(colors).map(([k,v])=>"  --"+k.replace(/[A-Z]/g,m=>"-"+m.toLowerCase())+": "+v+";").join("\n")+"\n  --font-family: "+font+";\n  --radius-card: 8px;\n  --space-1: 8px; --space-2: 16px; --space-3: 24px;\n}\n";download(base+".css",new Blob([css],{type:"text/css"}))}
- if(type==="svg")download(base+"-palette.svg",new Blob([svgString()],{type:"image/svg+xml"}));
- if(type==="html"){const doc='<!doctype html><meta charset="utf-8"><title>'+escapeXml(d.name)+' — Manual visual</title><style>body{background:'+colors.bg+';color:'+colors.fg+';font:16px/1.6 '+font+';padding:40px}h1{color:'+colors.blue+'}.sw{display:inline-block;width:150px;margin:8px;padding:12px;border:1px solid '+colors.blueDim+';background:'+colors.panel+'}.c{height:65px;margin-bottom:8px}small{color:'+colors.muted+'}</style><h1>'+escapeXml(d.name)+' / Manual visual</h1><p>Identidade visual exportada pelo HGBits Design Kit.</p>'+Object.entries(colors).map(([k,v])=>'<div class="sw"><div class="c" style="background:'+v+'"></div>'+labels[k]+'<br><small>'+v+'</small></div>').join("")+'<h2>Tipografia</h2><p style="font-family:'+font+'">'+escapeXml(font)+'</p><h2>Tokens</h2><pre>'+escapeXml(JSON.stringify(d,null,2))+'</pre>';download(base+"-manual.html",new Blob([doc],{type:"text/html"}))}
- if(type==="png"){const svg=svgString(),blob=new Blob([svg],{type:"image/svg+xml"}),u=URL.createObjectURL(blob),img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=2400;c.height=880;c.getContext("2d").drawImage(img,0,0,2400,880);c.toBlob(b=>{download(base+"-palette.png",b);URL.revokeObjectURL(u)},"image/png")};img.onerror=()=>{URL.revokeObjectURL(u);setStatus("Não foi possível renderizar o PNG.","err")};img.src=u}
+function download(name,content,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function exportData(){return {source:report.source,extractedAt:new Date().toISOString(),extraction:{colors:report.colors,fonts:report.fonts,sizes:report.sizes,cssVariables:report.variables,selectors:report.selectors},manualEdits:Object.entries(edited).map(([i,value])=>({original:report.colors[Number(i)].value,value,status:"edited"})),limitations:"Extração textual de declarações CSS; não equivale a uma renderização completa do site."}}
+function exportAs(type){
+ if(!report)return;const data=exportData(),base="design-kit";
+ if(type==="json")download(base+".json",JSON.stringify(data,null,2),"application/json");
+ if(type==="css"){const lines=[":root {"];report.variables.forEach(v=>lines.push("  "+v.name+": "+v.value+";"));Object.entries(edited).forEach(([i,v])=>lines.push("  --imported-color-"+(Number(i)+1)+": "+v+";"));lines.push("}");download(base+".css",lines.join("\n"),"text/css")}
+ if(type==="svg"){const colors=report.colors.slice(0,80);const h=Math.max(120,90+Math.ceil(colors.length/4)*100);const blocks=colors.map((c,i)=>{const x=20+(i%4)*190,y=75+Math.floor(i/4)*100;return '<rect x="'+x+'" y="'+y+'" width="160" height="54" fill="'+esc(c.value)+'" stroke="#777"/><text x="'+x+'" y="'+(y+75)+'" fill="#eee" font-size="12">'+esc(c.value)+'</text>'}).join("");const svg='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="'+h+'" viewBox="0 0 800 '+h+'"><rect width="100%" height="100%" fill="#101820"/><text x="20" y="35" fill="#fff" font-size="18">Cores encontradas em '+esc(report.source)+'</text>'+blocks+'</svg>';download(base+"-colors.svg",svg,"image/svg+xml")}
+ if(type==="html"){const body='<h1>Relatório de extração</h1><p>Fonte: '+esc(report.source)+'</p><h2>Cores</h2><ul>'+report.colors.map(c=>'<li>'+esc(c.value)+'</li>').join("")+'</ul><h2>Fontes</h2><ul>'+report.fonts.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><h2>Medidas</h2><ul>'+report.sizes.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><h2>Variáveis</h2><ul>'+report.variables.map(x=>'<li>'+esc(x.name)+': '+esc(x.value)+'</li>').join("")+'</ul><h2>Seletores</h2><p>'+report.selectors.map(esc).join(", ")+'</p>';download(base+"-report.html",'<!doctype html><meta charset="utf-8"><title>Relatório de extração</title>'+body,"text/html")}
 }
-$("importUrl").addEventListener("click",importUrl);
-$("parseCss").addEventListener("click",()=>parseCss($("cssText").value));
-$("cssFile").addEventListener("change",async e=>{const f=e.target.files[0];if(f)parseCss(await f.text())});
-$("fontFamily").addEventListener("change",apply);$("brandName").addEventListener("input",()=>{$("previewBrand").textContent=$("brandName").value||"Projeto"});
-$("reset").addEventListener("click",()=>{colors={...defaults};font='ui-monospace, "JetBrains Mono", "Cascadia Code", monospace';$("fontFamily").value=font;$("brandName").value="HGBits";apply();setStatus("Identidade HGBits restaurada.","ok")});
-document.querySelectorAll("[data-export]").forEach(b=>b.addEventListener("click",()=>exportFile(b.dataset.export)));
-$("print").addEventListener("click",()=>window.print());
-apply();render();
+$("loadUrl").addEventListener("click",importUrl);
+$("files").addEventListener("change",e=>{if(e.target.files.length)importFiles([...e.target.files]).catch(err=>status(err.message,"error"))});
+$("readPaste").addEventListener("click",()=>{try{const text=$("paste").value;const isHtml=/<html|<style|<link/i.test(text);if(isHtml){const doc=new DOMParser().parseFromString(text,"text/html");consume([...doc.querySelectorAll("style")].map(x=>x.textContent).join("\n"),text,"conteúdo colado")}else consume(text,"","CSS colado")}catch(e){status(e.message,"error")}});
+document.querySelectorAll("[data-export]").forEach(b=>b.addEventListener("click",()=>exportAs(b.dataset.export)));
 })();
-</script>
-</body>
-</html>
+</script></body></html>
