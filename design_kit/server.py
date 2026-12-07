@@ -116,7 +116,15 @@ def _read_project(site_root: Path, server_origin: str) -> dict[str, str]:
     }
 
 
-def run_server(site_root: Path, app_root: Path, port: int, *, open_browser: bool, url: str) -> None:
+def run_server(
+    site_root: Path,
+    app_root: Path,
+    port: int,
+    *,
+    open_browser: bool,
+    url: str,
+    scan_report: dict,
+) -> None:
     site_root = site_root.resolve()
     app_root = app_root.resolve()
     token = secrets.token_urlsafe(24)
@@ -150,12 +158,21 @@ def run_server(site_root: Path, app_root: Path, port: int, *, open_browser: bool
             self.end_headers()
             self.wfile.write(body)
 
+        def _authorized(self, parsed) -> bool:
+            supplied = parse_qs(parsed.query).get("token", [""])[0]
+            return secrets.compare_digest(supplied, token)
+
         def do_GET(self) -> None:
             parsed = urlsplit(self.path)
-            if parsed.path == "/__design_kit__/api/project":
-                supplied = parse_qs(parsed.query).get("token", [""])[0]
-                if not secrets.compare_digest(supplied, token):
+            if parsed.path in (
+                "/__design_kit__/api/project",
+                "/__design_kit__/api/scan",
+            ):
+                if not self._authorized(parsed):
                     self.send_error(404)
+                    return
+                if parsed.path == "/__design_kit__/api/scan":
+                    self._send_json(scan_report)
                     return
                 try:
                     self._send_json(_read_project(site_root, server_origin))
